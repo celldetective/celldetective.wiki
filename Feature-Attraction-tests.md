@@ -17,7 +17,7 @@ Tests whether one population is drawn to another or only meets it by chance, aga
 | Library API | Done | Every public function has a docstring (checked with `ast`); `celldetective.attraction` is listed in `docs/source/API.rst`. |
 | GUI | Partial | `ConfigSpatial` is wired from `analyze_block.py` `configure_spatial`, and errors go through `generic_message`. Missing: uncommitted, on the UI thread with no progress even though each test repeats over `n_shifts`. |
 | Validation | Partial | `tests/test_attraction.py` tells blind, attracted and late-recruited synthetic effectors apart. Missing: no real data. |
-| Tests | Partial | Tests exist: 17 library (11 committed) and 10 GUI (untracked). Not run locally. The committed library tests had no failure in CI on Full 3.11 at `59bc7c5`; the rest have never run in CI. |
+| Tests | Partial | Tests exist: 17 library (11 committed) and 10 GUI (untracked). On a copy of the working tree the library tests passed. Three GUI viewer tests failed with `ZeroDivisionError` in superqt 0.7.7 `SliderLabel.setValue` (`test_viewer_moves_through_the_frames`, `test_viewer_keeps_only_what_it_draws`, `test_viewer_trails_follow_each_track_in_time`), with PyQt5 offscreen. It may come from the offscreen platform's font metrics; not established. The committed library tests had no failure in CI on Full 3.11 at `59bc7c5`; the rest have never run in CI. |
 | User docs | Done | `docs/source/how-to-guides/advanced/test-attraction-or-chance.rst` (untracked). Spot-checked only. |
 | Changelog | Done | `[Unreleased]` covers the library and the window; the window entry is in the uncommitted part of the file. |
 

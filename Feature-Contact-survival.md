@@ -17,7 +17,7 @@ Extends the survival window with survival against time in contact rather than ti
 | Library API | Done | `celldetective/events.py`: usable without Qt, every public function has a docstring (checked with `ast`). |
 | GUI | Partial | `survival_ui.py` has the exposure choice, the encounter populations and `contact_ending_plot`. Missing: never exercised in CI. |
 | Validation | Partial | `test_cure_model_recovers_the_resistant_fraction` checks recovery on simulated data, and the notebook part II uses the model. Missing: no real data, and part II does not run in CI. |
-| Tests | Partial | Tests exist: 5 new in `tests/test_events.py`, 3 new in `tests/gui/test_survival_ui.py`. Not run locally and never in CI. |
+| Tests | Partial | Tests exist: 5 new in `tests/test_events.py`, 3 new in `tests/gui/test_survival_ui.py`. Passed on a copy of the working tree (Python 3.12 for the library, Python 3.11 with PyQt5 offscreen for the GUI), never in CI. |
 | User docs | Done | `docs/source/how-to-guides/basics/plot-survival.rst` covers exposure and encounters (uncommitted). Spot-checked against the `split_pairs_by_encounter` docstring: the `t_encounter` and censoring rules match. |
 | Changelog | Done | `[Unreleased]` entries "Survival against contact exposure" and "Encounters", in the uncommitted part of the file. |
 
