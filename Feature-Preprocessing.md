@@ -40,4 +40,4 @@ Batch corrections applied before segmentation: background by surface fit, backgr
 2. Decide whether a list of corrections shares one progress window.
 
 ## Related
-[Experiment projects](Feature-Experiment-projects), [Segmentation](Feature-Segmentation), [Measurements](Feature-Measurements)
+[Experiment projects](Feature-Experiment-projects), [Image loading](Feature-Image-loading), [Segmentation](Feature-Segmentation), [Measurements](Feature-Measurements)

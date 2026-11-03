@@ -32,7 +32,7 @@ An experiment is a folder that mimics a plate: wells `W1`, `W2`, and so on, each
 |---|---|---|---|---|---|
 | EXP-1 | Every well gets the same number of positions when a project is created. | A plate with uneven sampling starts with empty folders. | Delete or add folders on disk, following the naming rule. | `create_subfolders` | None |
 | EXP-2 | Well and position discovery depends on names: a position of `W3` must start with `3`. | A folder renamed by hand disappears from the software, without an error. | Keep the generated names. | `get_positions_in_well` | None |
-| EXP-3 | No Z-stack support. A movie with both slices and time points cannot be represented. | Z can only stand in for time, slice by slice. | Project or split before import. | `reference/file-formats.rst`; loaders not exercised | None |
+| EXP-3 | No Z-stack support. A movie with both slices and time points cannot be represented. | Z can only stand in for time, slice by slice. | Project or split before import. | `reference/file-formats.rst`; see [IMG-2](Feature-Image-loading) | None |
 | EXP-4 | Suspected: a read-only install folder breaks the recent list. | Opening a project could fail on a shared or managed installation. | Install in a user-writable environment. | `open_directory` writes `recent.txt`, and no guard was seen around it. Not run. | None |
 
 ## Remaining work
@@ -41,4 +41,4 @@ An experiment is a folder that mimics a plate: wells `W1`, `W2`, and so on, each
 3. Restore or delete the commented tests in `tests/gui/test_new_project.py`.
 
 ## Related
-[Decision 0002](Decision-0002-Plate-style-experiment-folders), [Decision 0003](Decision-0003-Per-position-CSV-tables), [Batch processing](Feature-Batch-processing), [Preprocessing](Feature-Preprocessing), [More than two populations](Concept-More-than-two-populations)
+[Decision 0002](Decision-0002-Plate-style-experiment-folders), [Decision 0003](Decision-0003-Per-position-CSV-tables), [Image loading](Feature-Image-loading), [Table schema](Feature-Table-schema), [Batch processing](Feature-Batch-processing), [Preprocessing](Feature-Preprocessing), [More than two populations](Concept-More-than-two-populations)

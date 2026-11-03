@@ -41,4 +41,4 @@ Produces one label image per frame and population, from a StarDist or Cellpose m
 3. Publish accuracy figures for shipped models, or link to where they exist.
 
 ## Related
-[Manual correction](Feature-Manual-correction), [Model training](Feature-Model-training), [Batch processing](Feature-Batch-processing), [Tracking](Feature-Tracking)
+[Image loading](Feature-Image-loading), [Image filters and normalization](Feature-Image-filters-and-normalization), [Manual correction](Feature-Manual-correction), [Model training](Feature-Model-training), [Batch processing](Feature-Batch-processing), [Tracking](Feature-Tracking)

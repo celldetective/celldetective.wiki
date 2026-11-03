@@ -39,4 +39,4 @@ A spreadsheet window over single-cell tables: compute new columns, query, collap
 3. Add known-value tests for `test_2samp_generic`.
 
 ## Related
-[Measurements](Feature-Measurements), [Population plots](Feature-Population-plots), [Hazard model](Feature-Hazard-model)
+[Table schema](Feature-Table-schema), [Test suite and CI](Feature-Test-suite-and-CI), [Measurements](Feature-Measurements), [Population plots](Feature-Population-plots), [Hazard model](Feature-Hazard-model)

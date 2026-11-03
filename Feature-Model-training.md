@@ -41,4 +41,4 @@ Trains or transfers StarDist, Cellpose and event detection models from the GUI, 
 2. State what happens to trained models on upgrade, and test it.
 
 ## Related
-[Decision 0006](Decision-0006-Models-in-the-package-folder), [Segmentation](Feature-Segmentation), [Event detection](Feature-Event-detection), [Manual correction](Feature-Manual-correction), [Packaging and installation](Feature-Packaging-and-installation)
+[Decision 0006](Decision-0006-Models-in-the-package-folder), [Demos and datasets](Feature-Demos-and-datasets), [Segmentation](Feature-Segmentation), [Event detection](Feature-Event-detection), [Manual correction](Feature-Manual-correction), [Packaging and installation](Feature-Packaging-and-installation)

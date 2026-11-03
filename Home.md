@@ -9,12 +9,13 @@ A biologist's analysis moves through these steps, and each page says how finishe
 | Step | Pages |
 |---|---|
 | Install and set up a project | [Packaging and installation](Feature-Packaging-and-installation), [Experiment projects](Feature-Experiment-projects) |
-| Prepare the movies | [Preprocessing](Feature-Preprocessing) |
+| Read and prepare the movies | [Image loading](Feature-Image-loading), [Preprocessing](Feature-Preprocessing), [Image filters and normalization](Feature-Image-filters-and-normalization) |
 | Find and follow single cells | [Segmentation](Feature-Segmentation), [Tracking](Feature-Tracking), [Manual correction](Feature-Manual-correction), [Batch processing](Feature-Batch-processing) |
-| Describe each cell | [Measurements](Feature-Measurements), [Event detection](Feature-Event-detection), [Annotators and viewers](Feature-Annotators-and-viewers) |
+| Describe each cell | [Measurements](Feature-Measurements), [Event detection](Feature-Event-detection), [Annotators and viewers](Feature-Annotators-and-viewers), [Table schema](Feature-Table-schema) |
 | Relate cells to each other | [Neighborhoods and pairs](Feature-Neighborhoods-and-pairs), [Neighborhood unification](Feature-Neighborhood-unification) |
 | Explore and conclude | [Table explorer](Feature-Table-explorer), [Population plots](Feature-Population-plots), [Contact survival](Feature-Contact-survival), [Hazard model](Feature-Hazard-model), [Attraction tests](Feature-Attraction-tests) |
-| Train and check | [Model training](Feature-Model-training), [Synthetic experiments](Feature-Synthetic-experiments) |
+| Train and check | [Model training](Feature-Model-training), [Synthetic experiments](Feature-Synthetic-experiments), [Demos and datasets](Feature-Demos-and-datasets) |
+| What holds it together | [GUI foundations](Feature-GUI-foundations), [Test suite and CI](Feature-Test-suite-and-CI) |
 
 <!-- wiki:generated:start -->
 ## Releases
@@ -31,9 +32,13 @@ A biologist's analysis moves through these steps, and each page says how finishe
 | [Attraction tests](Feature-Attraction-tests) | Partial | Minor drift | `shift_tracks`, `arrival_test`, `approach_bias` committed on `feat/contact-hazard-synthetic` only. The other tests, `per_condition` and the whole spatial relations window are uncommitted. | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-02 |
 | [Batch processing](Feature-Batch-processing) | Partial | Divergent | Released: `unified_process.py`, `workers.py` and `log_manager.py` are unchanged since `v1.6.5`. `process_block.py` differs on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Contact survival](Feature-Contact-survival) | Partial | Minor drift | Uncommitted working tree only: on no branch and not pushed. | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-02 |
+| [Demos and datasets](Feature-Demos-and-datasets) | Partial | Minor drift | Released: `processes/downloader.py` and `links/zenodo.json` are unchanged since `v1.6.5`. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Event detection](Feature-Event-detection) | Partial | Divergent | Released: `event_detection_models.py` and `classifier_widget.py` are unchanged since `v1.6.5`. `signals.py`, `detect_events.py` and `signal_windowing.py` carry changes on `dev` that this branch lacks. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Experiment projects](Feature-Experiment-projects) | Partial | Minor drift | Released: `configure_new_exp.py`, `control_panel.py` and `InitWindow.py` are unchanged since `v1.6.5`. `utils/experiment.py` differs on both `dev` and this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| [GUI foundations](Feature-GUI-foundations) | Partial | Minor drift | Released. Since `v1.6.5`, `control_panel_block.py` and `components.py` changed on this branch, and `figure_canvas.py` and `gui_utils.py` have uncommitted changes. | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Hazard model](Feature-Hazard-model) | Partial | Divergent | Branch `feat/contact-hazard-synthetic` only: not on `main` or `dev`, in no tag. Lag scan, delay range and event rates are uncommitted | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-02 |
+| [Image filters and normalization](Feature-Image-filters-and-normalization) | Partial | Minor drift | `filters.py` and `normalization.py` are released and unchanged since `v1.6.5`. `contrast.py` is new since `v1.6.5`, on `dev` and this branch (`42c45bd3`). | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| [Image loading](Feature-Image-loading) | Partial | Divergent | Released. `utils/image_loaders.py` is unchanged on `dev` since `v1.6.5`, with 16 changed lines on this branch from `e935e059`. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Manual correction](Feature-Manual-correction) | Partial | Not assessed | Released: `napari/utils.py` and `frame_segmentation.py` are unchanged since `v1.6.5`. `threshold_segmentation.py` differs slightly on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Measurements](Feature-Measurements) | Partial | Minor drift | Released: `measure.py`, `extra_properties.py` and `measure_cells.py` are unchanged since `v1.6.5`. `_settings_measurements.py` differs on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Model training](Feature-Model-training) | Partial | Not assessed | Released: training processes, settings windows and `downloaders.py` are unchanged since `v1.6.5`, on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
@@ -45,12 +50,18 @@ A biologist's analysis moves through these steps, and each page says how finishe
 | [Segmentation](Feature-Segmentation) | Partial | Minor drift | Released: `segmentation.py`, `segment_cells.py`, `seg_model_loader.py` and `thresholds_gui.py` are unchanged since `v1.6.5`, on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Synthetic experiments](Feature-Synthetic-experiments) | Partial | Not assessed | Branch `feat/contact-hazard-synthetic` only. The notebook also has uncommitted changes that need uncommitted library code. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-02 |
 | [Table explorer](Feature-Table-explorer) | Partial | Minor drift | Released, with 132 changed lines in `tableUI.py` on this branch for contact episodes. `utils/stats.py` and `table_ops/_maths.py` are unchanged since `v1.6.5`. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| [Table schema](Feature-Table-schema) | Partial | Divergent | Released. On this branch `data_cleaning.py` gains contact episode code (`e935e059`), and `v1.6.5` lacks the `numeric_only` fix of `dev`. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| [Test suite and CI](Feature-Test-suite-and-CI) | Partial | Divergent | Released, with `tests/` larger on `dev` and this branch. Six test files have uncommitted changes. `test.yml` moved from `unittest` to `pytest` on `dev` and this branch, not in `v1.6.5`. | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Tracking](Feature-Tracking) | Partial | Minor drift | Released: `track_cells.py` and `_settings_tracking.py` are unchanged since `v1.6.5`. `tracking.py` has a 7-line fix on `dev` (`660d6ce`) that this branch lacks. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 
 ## Decisions
 
 | Decision | Status | Date |
 |---|---|---|
+| [0011 Unmasked intensity in regionprops](Decision-0011-Unmasked-intensity-in-regionprops) | Accepted | 2025-01-26 |
+| [0010 Rescale before normalizing](Decision-0010-Rescale-before-normalizing) | Accepted | 2026-06-25 |
+| [0009 Frames returned as on disk](Decision-0009-Frames-returned-as-on-disk) | Accepted | 2026-09-19 |
+| [0008 One process per GUI test file](Decision-0008-One-process-per-GUI-test-file) | Accepted | 2026-09-07 |
 | [0007 Processes for the GUI](Decision-0007-Processes-for-the-GUI) | Accepted | 2024-10-15 |
 | [0006 Models in the package folder](Decision-0006-Models-in-the-package-folder) | Accepted | 2023-07-13 |
 | [0005 bTrack as the default tracker](Decision-0005-bTrack-as-the-default-tracker) | Accepted | 2023-07-13 |

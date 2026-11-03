@@ -42,4 +42,4 @@ Celldetective installs from PyPI, with an optional `[all]` extra for StarDist, C
 4. Fill in the description, and move documentation and test tools to extras.
 
 ## Related
-[Model training](Feature-Model-training), [Segmentation](Feature-Segmentation), [Release 1.7.0](Release-1-7-0)
+[Test suite and CI](Feature-Test-suite-and-CI), [Model training](Feature-Model-training), [Segmentation](Feature-Segmentation), [Release 1.7.0](Release-1-7-0)
