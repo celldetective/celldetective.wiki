@@ -2,6 +2,20 @@ Welcome to the celldetective wiki!
 
 This is the project's engineering record: why it is built this way, how finished each development is, what it does not handle, and what the next release commits to. User documentation is on [readthedocs](https://celldetective.readthedocs.io).
 
+## The software at a glance
+
+A biologist's analysis moves through these steps, and each page says how finished that step is, what it does not handle and what its results cannot be taken to mean.
+
+| Step | Pages |
+|---|---|
+| Install and set up a project | [Packaging and installation](Feature-Packaging-and-installation), [Experiment projects](Feature-Experiment-projects) |
+| Prepare the movies | [Preprocessing](Feature-Preprocessing) |
+| Find and follow single cells | [Segmentation](Feature-Segmentation), [Tracking](Feature-Tracking), [Manual correction](Feature-Manual-correction), [Batch processing](Feature-Batch-processing) |
+| Describe each cell | [Measurements](Feature-Measurements), [Event detection](Feature-Event-detection), [Annotators and viewers](Feature-Annotators-and-viewers) |
+| Relate cells to each other | [Neighborhoods and pairs](Feature-Neighborhoods-and-pairs), [Neighborhood unification](Feature-Neighborhood-unification) |
+| Explore and conclude | [Table explorer](Feature-Table-explorer), [Population plots](Feature-Population-plots), [Contact survival](Feature-Contact-survival), [Hazard model](Feature-Hazard-model), [Attraction tests](Feature-Attraction-tests) |
+| Train and check | [Model training](Feature-Model-training), [Synthetic experiments](Feature-Synthetic-experiments) |
+
 <!-- wiki:generated:start -->
 ## Releases
 
@@ -15,21 +29,41 @@ This is the project's engineering record: why it is built this way, how finished
 |---|---|---|---|---|
 | [Annotators and viewers](Feature-Annotators-and-viewers) | Partial | Consistent | On `dev` (PR #41, `1d98402`), not on `main`. The branch `feat/contact-hazard-synthetic` holds an older pre-review copy that conflicts with it. | `e5ce790` on `dev`, 2026-11-02 |
 | [Attraction tests](Feature-Attraction-tests) | Partial | Minor drift | `shift_tracks`, `arrival_test`, `approach_bias` committed on `feat/contact-hazard-synthetic` only. The other tests, `per_condition` and the whole spatial relations window are uncommitted. | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-02 |
+| [Batch processing](Feature-Batch-processing) | Partial | Divergent | Released: `unified_process.py`, `workers.py` and `log_manager.py` are unchanged since `v1.6.5`. `process_block.py` differs on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Contact survival](Feature-Contact-survival) | Partial | Minor drift | Uncommitted working tree only: on no branch and not pushed. | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-02 |
+| [Event detection](Feature-Event-detection) | Partial | Divergent | Released: `event_detection_models.py` and `classifier_widget.py` are unchanged since `v1.6.5`. `signals.py`, `detect_events.py` and `signal_windowing.py` carry changes on `dev` that this branch lacks. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| [Experiment projects](Feature-Experiment-projects) | Partial | Minor drift | Released: `configure_new_exp.py`, `control_panel.py` and `InitWindow.py` are unchanged since `v1.6.5`. `utils/experiment.py` differs on both `dev` and this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Hazard model](Feature-Hazard-model) | Partial | Divergent | Branch `feat/contact-hazard-synthetic` only: not on `main` or `dev`, in no tag. Lag scan, delay range and event rates are uncommitted | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-02 |
+| [Manual correction](Feature-Manual-correction) | Partial | Not assessed | Released: `napari/utils.py` and `frame_segmentation.py` are unchanged since `v1.6.5`. `threshold_segmentation.py` differs slightly on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| [Measurements](Feature-Measurements) | Partial | Minor drift | Released: `measure.py`, `extra_properties.py` and `measure_cells.py` are unchanged since `v1.6.5`. `_settings_measurements.py` differs on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| [Model training](Feature-Model-training) | Partial | Not assessed | Released: training processes, settings windows and `downloaders.py` are unchanged since `v1.6.5`, on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Neighborhood unification](Feature-Neighborhood-unification) | Partial | Minor drift | Branch `feat/contact-hazard-synthetic` only (`f2ab728`, `59bc7c5`). Conflicts with `dev`, which patched the old copies. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-02 |
+| [Neighborhoods and pairs](Feature-Neighborhoods-and-pairs) | Partial | Minor drift | Released in `v1.6.5` as an older implementation. The code read here is only on `feat/contact-hazard-synthetic`; see [Neighborhood unification](Feature-Neighborhood-unification). | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| [Packaging and installation](Feature-Packaging-and-installation) | Partial | Minor drift | Released: `setup.py`, `requirements.txt` and `__main__.py` are unchanged since `v1.6.5`. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| [Population plots](Feature-Population-plots) | Partial | Minor drift | Released: `plot_signals_ui.py` and `plot_measurements.py` are unchanged since `v1.6.5`. `survival_ui.py`, `generic_signal_plot.py` and `events.py` have uncommitted changes, covered by [Contact survival](Feature-Contact-survival). | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| [Preprocessing](Feature-Preprocessing) | Partial | Minor drift | Released: `preprocessing.py`, `utils/registration.py`, `background_correction.py` and `preprocessing_block.py` are unchanged since `v1.6.5`, on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| [Segmentation](Feature-Segmentation) | Partial | Minor drift | Released: `segmentation.py`, `segment_cells.py`, `seg_model_loader.py` and `thresholds_gui.py` are unchanged since `v1.6.5`, on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Synthetic experiments](Feature-Synthetic-experiments) | Partial | Not assessed | Branch `feat/contact-hazard-synthetic` only. The notebook also has uncommitted changes that need uncommitted library code. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-02 |
+| [Table explorer](Feature-Table-explorer) | Partial | Minor drift | Released, with 132 changed lines in `tableUI.py` on this branch for contact episodes. `utils/stats.py` and `table_ops/_maths.py` are unchanged since `v1.6.5`. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| [Tracking](Feature-Tracking) | Partial | Minor drift | Released: `track_cells.py` and `_settings_tracking.py` are unchanged since `v1.6.5`. `tracking.py` has a 7-line fix on `dev` (`660d6ce`) that this branch lacks. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 
 ## Decisions
 
 | Decision | Status | Date |
 |---|---|---|
+| [0007 Processes for the GUI](Decision-0007-Processes-for-the-GUI) | Accepted | 2024-10-15 |
+| [0006 Models in the package folder](Decision-0006-Models-in-the-package-folder) | Accepted | 2023-07-13 |
+| [0005 bTrack as the default tracker](Decision-0005-bTrack-as-the-default-tracker) | Accepted | 2023-07-13 |
+| [0004 Pickled neighbor lists](Decision-0004-Pickled-neighbor-lists) | Accepted | 2024-01-02 |
+| [0003 Per position CSV tables](Decision-0003-Per-position-CSV-tables) | Accepted | 2023-07-26 |
+| [0002 Plate style experiment folders](Decision-0002-Plate-style-experiment-folders) | Accepted | 2023-07-17 |
 | [0001 One neighborhood implementation](Decision-0001-One-neighborhood-implementation) | Proposed | 2026-10-15 |
 
 ## Concepts
 
 | Concept | Status | Updated |
 |---|---|---|
+| [Default tracker](Concept-Default-tracker) | Exploring | 2026-11-03 |
 | [More than two populations](Concept-More-than-two-populations) | Exploring | 2026-11-02 |
 
 See also [Known limitations](Known-Limitations).

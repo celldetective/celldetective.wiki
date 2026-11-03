@@ -34,10 +34,11 @@ The branch lacks 2 commits of `main`: the v1.6.5 merge and a docs commit (`1ea43
 | [Hazard model](Feature-Hazard-model), lag scan, delay range, event rates | Should | Partial | Uncommitted. Part of the working tree block below. |
 | [Contact survival](Feature-Contact-survival): exposure, cure model, encounters | Should | Partial | Uncommitted, never in CI. |
 | [Attraction tests](Feature-Attraction-tests): library and spatial relations window | Should | Partial | Mostly uncommitted, never in CI. |
-| Mask-contact distance viewer (`ContactEdgeVisualizer`) | Should | Partial | Committed. No feature page, not assessed. `contour_viewer.py` conflicts with `dev`, so it must survive the merge. |
+| Mask-contact distance viewer (`ContactEdgeVisualizer`) | Should | Partial | Committed. Described in [Neighborhoods and pairs](Feature-Neighborhoods-and-pairs). `contour_viewer.py` conflicts with `dev`, so it must survive the merge. |
 | Refuse or warn on a condition covariate with a baseline per the same well ([HAZ-4](Feature-Hazard-model)), and correct the guide's note | Must | Not started | Otherwise the window can return "no clear effect" for a real effect, with no warning. |
 | Decide how wells and positions enter the intervals ([HAZ-1](Feature-Hazard-model)) | Must | Not started | The decision is required; the implementation may be scoped after it. Until then the docs must warn against concluding on conditions from these intervals. |
 | Warn when a neighborhood is missing from a selected position ([HAZ-8](Feature-Hazard-model)) | Should | Not started | Such a position currently counts as never in contact. |
+| [Default tracker](Concept-Default-tracker): trackpy in the settings window | Should | Not started | Targeted at this release by the maintainer. The option is not chosen yet. Comes with the µm columns ([TRK-5](Feature-Tracking)) and a comparison of the trackers. |
 | Progress and cancel for long hazard and spatial fits ([HAZ-16](Feature-Hazard-model)) | Stretch | Not started | Useful, not a condition for shipping. |
 | `fableAudits` | Out | Not started | See Deferred. |
 | `btrackOptimization` | Out | In progress | See Deferred. |
