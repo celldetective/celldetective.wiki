@@ -37,6 +37,11 @@
 
 **Decisions**
 
+- [0016 Measurements skip unfittable frames](Decision-0016-Measurements-skip-unfittable-frames)
+- [0015 Chained corrections read per position](Decision-0015-Chained-corrections-read-per-position)
+- [0014 Keep the previous frame as registration reference](Decision-0014-Keep-the-previous-frame-as-registration-reference)
+- [0013 Warn before correcting a corrected stack](Decision-0013-Warn-before-correcting-a-corrected-stack)
+- [0012 Flatten illumination before registration](Decision-0012-Flatten-illumination-before-registration)
 - [0011 Unmasked intensity in regionprops](Decision-0011-Unmasked-intensity-in-regionprops)
 - [0010 Rescale before normalizing](Decision-0010-Rescale-before-normalizing)
 - [0009 Frames returned as on disk](Decision-0009-Frames-returned-as-on-disk)

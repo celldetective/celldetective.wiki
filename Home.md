@@ -46,7 +46,7 @@ A biologist's analysis moves through these steps, and each page says how finishe
 | [Neighborhoods and pairs](Feature-Neighborhoods-and-pairs) | Partial | Minor drift | Released in `v1.6.5` as an older implementation. The code read here is only on `feat/contact-hazard-synthetic`; see [Neighborhood unification](Feature-Neighborhood-unification). | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Packaging and installation](Feature-Packaging-and-installation) | Partial | Minor drift | Released: `setup.py`, `requirements.txt` and `__main__.py` are unchanged since `v1.6.5`. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Population plots](Feature-Population-plots) | Partial | Minor drift | Released: `plot_signals_ui.py` and `plot_measurements.py` are unchanged since `v1.6.5`. `survival_ui.py`, `generic_signal_plot.py` and `events.py` have uncommitted changes, covered by [Contact survival](Feature-Contact-survival). | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-03 |
-| [Preprocessing](Feature-Preprocessing) | Partial | Minor drift | Released: `preprocessing.py`, `utils/registration.py`, `background_correction.py` and `preprocessing_block.py` are unchanged since `v1.6.5`, on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| [Preprocessing](Feature-Preprocessing) | Partial | Divergent | Branch only: this page describes `fix/preprocessing-integrity`, three local commits on top of `dev`, not merged or pushed. Released `v1.6.5` and `dev` still have the bugs the branch fixes: truncated stacks on interruption, silent double correction, uneven wells breaking a batch, and failures that look like success. | `270e38e` on `fix/preprocessing-integrity`, 2026-11-03 |
 | [Segmentation](Feature-Segmentation) | Partial | Minor drift | Released: `segmentation.py`, `segment_cells.py`, `seg_model_loader.py` and `thresholds_gui.py` are unchanged since `v1.6.5`, on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Synthetic experiments](Feature-Synthetic-experiments) | Partial | Not assessed | Branch `feat/contact-hazard-synthetic` only. The notebook also has uncommitted changes that need uncommitted library code. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-02 |
 | [Table explorer](Feature-Table-explorer) | Partial | Minor drift | Released, with 132 changed lines in `tableUI.py` on this branch for contact episodes. `utils/stats.py` and `table_ops/_maths.py` are unchanged since `v1.6.5`. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
@@ -58,6 +58,11 @@ A biologist's analysis moves through these steps, and each page says how finishe
 
 | Decision | Status | Date |
 |---|---|---|
+| [0016 Measurements skip unfittable frames](Decision-0016-Measurements-skip-unfittable-frames) | Accepted | 2026-11-03 |
+| [0015 Chained corrections read per position](Decision-0015-Chained-corrections-read-per-position) | Accepted | 2026-11-03 |
+| [0014 Keep the previous frame as registration reference](Decision-0014-Keep-the-previous-frame-as-registration-reference) | Accepted | 2026-11-03 |
+| [0013 Warn before correcting a corrected stack](Decision-0013-Warn-before-correcting-a-corrected-stack) | Accepted | 2026-11-03 |
+| [0012 Flatten illumination before registration](Decision-0012-Flatten-illumination-before-registration) | Accepted | 2026-11-03 |
 | [0011 Unmasked intensity in regionprops](Decision-0011-Unmasked-intensity-in-regionprops) | Accepted | 2025-01-26 |
 | [0010 Rescale before normalizing](Decision-0010-Rescale-before-normalizing) | Accepted | 2026-06-25 |
 | [0009 Frames returned as on disk](Decision-0009-Frames-returned-as-on-disk) | Accepted | 2026-09-19 |
