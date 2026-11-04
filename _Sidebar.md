@@ -37,6 +37,7 @@
 
 **Decisions**
 
+- [0019 One progress window for a list of corrections](Decision-0019-One-progress-window-for-a-list-of-corrections)
 - [0018 Model free background from the whole well](Decision-0018-Model-free-background-from-the-whole-well)
 - [0017 Black level in the fit](Decision-0017-Black-level-in-the-fit)
 - [0016 Measurements skip unfittable frames](Decision-0016-Measurements-skip-unfittable-frames)
