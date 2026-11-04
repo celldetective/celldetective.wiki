@@ -26,6 +26,6 @@ The default follows from the maintainer's question above. The numbers below are 
 ## Consequences
 - It can fail badly where it did not before: on the demo movie, channel 2 at a tenth of its signal with strong illumination went from 13.75 to 247.69 px ([PRE-15](Feature-Preprocessing)). The 5 worse synthetic conditions all had very low signal and coarse structures.
 - It does not help with a static camera pattern ([PRE-14](Feature-Preprocessing)), or with fluorescence channels of moving cells ([PRE-13](Feature-Preprocessing)).
-- The Gaussian costs 0.75 s per 2048 px frame against 0.17 s for the FFT. Downscaling reduces it.
+- The Gaussian costs 0.75 to 0.83 s per 2048 px frame against about 0.2 s for the FFT. Downscaling reduces it.
 
 See [Preprocessing](Feature-Preprocessing).
