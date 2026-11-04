@@ -15,15 +15,14 @@ The steps after the first read, for each position, the stack the first step writ
 ## Rationale
 From the maintainer: use the processed stack from the previous step for the same position. The mapping is computed in advance because, once written, the new stacks can themselves match an empty movie prefix (an implementation reason, inferred from the code).
 
-A model-free step in a chain estimates its background by pooling the positions selected for the run, all freshly processed, rather than from the one position being corrected. This is an implementation choice and was not stated by the maintainer. Pooling is what fills the pixels under static cells ([PRE-6](Feature-Preprocessing)), which a single position cannot do.
+A model-free step in a chain first estimated its background by pooling the positions selected for the run. The maintainer corrected this: see [Decision-0018](Decision-0018-Model-free-background-from-the-whole-well).
 
 ## Alternatives
 - A longer prefix (`Corrected_` plus the configured prefix): still selects stale stacks of other positions, and was the first version on this branch.
-- A background estimated strictly per position: not chosen, for the reason above. To be confirmed by the maintainer.
+- A background estimated strictly per position: rejected by the maintainer, see [Decision-0018](Decision-0018-Model-free-background-from-the-whole-well).
 
 ## Consequences
 - Stale stacks can no longer enter a chain, unless the first step leaves one in place for a position it did not rewrite. That case was not tested.
-- Selecting few positions leaves a chained model-free step with fewer positions to pool ([PRE-20](Feature-Preprocessing)).
 - The library functions take `source_stacks` as an optional argument, and keep the prefix without it.
 
 See [Preprocessing](Feature-Preprocessing).

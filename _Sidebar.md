@@ -37,6 +37,7 @@
 
 **Decisions**
 
+- [0018 Model free background from the whole well](Decision-0018-Model-free-background-from-the-whole-well)
 - [0017 Black level in the fit](Decision-0017-Black-level-in-the-fit)
 - [0016 Measurements skip unfittable frames](Decision-0016-Measurements-skip-unfittable-frames)
 - [0015 Chained corrections read per position](Decision-0015-Chained-corrections-read-per-position)
