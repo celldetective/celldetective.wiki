@@ -22,6 +22,7 @@ Taking the offset off the frame before the fit: not chosen, for the reason above
 
 ## Consequences
 - The default of 0 leaves existing results unchanged.
+- The field is grayed out, and reads as no offset, unless the operation is a division, as the maintainer asked: a subtraction cancels the offset. The exception is a model-free subtraction optimized for each frame, where it does not cancel, and which the maintainer kept available. A test covers this case.
 - An offset at or above the background gives NaN, with the existing warning.
 - The offset applies to raw camera values. As with the model-free correction, nothing stops it being applied to a stack an earlier step already divided.
 - A local division by a background that is not positive now gives NaN, as the other corrections do, rather than negative or infinite values.
