@@ -28,7 +28,8 @@ From the maintainer, on cells that arrive mid-movie: "if it comes from a side of
 - Keep class 0 at the arrival time: not chosen, because the event cannot be placed relative to the cell's real origin.
 
 ## Consequences
-- On the condition route, a change at frame 0 is class 2 and survival leaves it out as left-censored. An event at time 0 from another route is counted ([Decision-0025](Decision-0025-Time-0-is-a-valid-event-time)).
+- A change at or before the first observed frame is class 2 and survival leaves it out as left-censored. An event at time 0 after the first observed frame is counted ([Decision-0025](Decision-0025-Time-0-is-a-valid-event-time)).
+- The maintainer later asked for the same rule on the model and annotator routes ("go for consistency"). `resolve_unobserved_events` in `celldetective/utils/event_status.py` applies it after model detection, single and pair, and when an annotation is saved, with a warning in the annotator. The training loader makes a class 0 at time `<= 0` class 2.
 - A cell that came in from the edge negative and later turns positive is still class 0. Its duration is usable only if survival uses `t_firstdetection` as origin, which excludes it through `class_firstdetection`. From frame 0 as origin, it counts as observed since frame 0, which it was not. This remains a user choice in the survival window.
 - The time of these cells is set to the transition frame, not -1, so their status is 1 from it on. A class 2 cell with time -1 has status NaN ([Decision-0020](Decision-0020-Class-2-means-no-usable-event-time)).
 - Reviewed with this change: the training loader makes an annotated event at or before frame 0 class 2, as `random_time_shift` does. The `0.01` in `compute_first_detection` is removed ([Decision-0025](Decision-0025-Time-0-is-a-valid-event-time)). The `0.1` prefill of the event annotator is kept: a class 0 prefill needs a time, and none exists.

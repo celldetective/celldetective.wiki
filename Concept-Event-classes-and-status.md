@@ -59,7 +59,8 @@ This changes the table schema ([Table schema](Feature-Table-schema)) and every r
 **Recommendation:** A. Training still cuts tracks to the first window (`truncate_training_signals`), so a model has never learned "a second event after a first one". The extra times should be labelled as candidates, not as validated events.
 
 ## Open questions
-- Should survival log how many cells it leaves out per class? Proposed: yes.
+- Should survival log how many cells it leaves out per class? Answered: yes, done on the branch.
+- A model trained at another frame rate (EVT-4): answered by the maintainer, a warning only for now ("later we could imagine standardizing timeseries to a target framerate like we do with pixel size on segmentation, but not now").
 - Padding: which option, after measuring. Maintainer, after that measurement.
 - Repeated events: the column name, and the tolerance for merging detections from overlapping windows. Maintainer.
 - Were the Zenodo annotations labelled by the narrow definition of class 2? Answered by the maintainer: no, class 2 holds both left-censored and noisy tracks. [Decision-0020](Decision-0020-Class-2-means-no-usable-event-time) was revised accordingly.

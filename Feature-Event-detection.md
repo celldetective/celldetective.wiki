@@ -50,17 +50,21 @@ Class 0 means the event was observed, 1 no event, and 2 "already happened before
 | EVT-10 | The training loader sets annotated times `<= 0` to -1 but keeps class 0. | These examples teach the time regression an event with no time. | Annotate such cells as class 2. | `cast_signals_into_training_data` | None |
 
 ## Remaining work
-Items 1 to 4 and 7 are implemented on branch `feat/event-classes-status`, off `dev` at `e5ce790`, not committed yet. That work is not assessed on this page, which describes `dev`. Unit tests were added. The GUI tests could not run locally, because PyQt5 fails to load in the test environment. Re-verify this page once the branch is merged.
+Items 1 to 5, 7, 8 and 9 are implemented on branch `feat/event-classes-status`, off `dev` at `e5ce790`, proposed for merge into `dev`. That work is not assessed on this page, which describes `dev`. Unit tests were added. The GUI tests could not run locally, because PyQt5 fails to load in the test environment. Re-verify this page once the branch is merged.
 
 1. Done on the branch: class 2 as "no usable event time", with status NaN unless its time is set ([Decision-0020](Decision-0020-Class-2-means-no-usable-event-time)); status as a step ([Decision-0021](Decision-0021-Status-is-the-step-from-class-and-time)); transitions at the first observed frame ([Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2)); R² default ([Decision-0024](Decision-0024-One-R2-threshold-default)); time 0 as a valid event time ([Decision-0025](Decision-0025-Time-0-is-a-valid-event-time)). Addresses EVT-5 to EVT-10.
 2. Done on the branch: one implementation of model detection ([Decision-0022](Decision-0022-One-implementation-of-model-event-detection)). The pair route shares its prediction step and maps results by key, but still builds its signals separately.
 3. Done on the branch: unit tests for `estimate_time`, the irreversible, transient and unique-state classifiers, the library against the process, and the first detection.
 4. Done on the branch: pair event detection runs in a process (`PairSignalAnalysisProcess`), and the pair table now gets its status column.
-5. Open: store the frame rate and signal names with a model and warn on a mismatch (EVT-4). The training sets do not record the frame interval, so where it comes from needs a decision.
+5. Done on the branch, as a warning only (EVT-4): annotation exports record `frame_to_min`, training stores it in the model config, and detection warns when the experiment's frame interval differs, or when only some of the model's signals match by name. Resampling series to a model's frame rate, as for pixel size in segmentation, is left for later.
 6. Open: padding (EVT-2) and repeated events (EVT-1). Options are in [Concept-Event-classes-and-status](Concept-Event-classes-and-status).
 7. Done on the branch: the guide's R² value and its description of failed fits. A full docs pass is for `documentation-writer`.
-8. Open: on the model and annotator routes, a class 0 time at or before a track's first frame is not turned into class 2. Decision-0023 applies on the condition route only.
-9. Open: `measure.write_first_detection_class` is a second implementation of the first detection with another convention (class 1, time equal to the detection frame), and nothing calls it.
+8. Done on the branch: Decision-0023 applies on every route, through `resolve_unobserved_events`.
+9. Done on the branch: the unused `measure.write_first_detection_class` is removed. `tracking.write_first_detection_class` is the only one.
+10. Open, found in review of the branch: pair event detection groups pairs by position and track IDs only, not by the populations. Two population combinations with the same IDs would share one signal and one prediction. Fixing it means changing how the pair signals are built.
+11. Open, found in review of the branch: shifting event times in the interactive signal viewer does not apply [Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2). Applying it on each key press would lose class 0 when a time is moved past the first frame and back, so it needs a choice on the interaction.
+12. Open, found in review of the branch: the condition route names the time column with `class_attr.replace("class", "t")`, so a bare `class` gives `t` where every other route writes `t0` (`event_columns`). Aligning it renames an output column.
+13. Open, found in review of the branch: `log_pairs.txt` gets only the header lines of a pair run, not the warnings of the analysis.
 
 ## Related
 [Concept-Event-classes-and-status](Concept-Event-classes-and-status), [Annotators and viewers](Feature-Annotators-and-viewers), [Model training](Feature-Model-training), [Tracking](Feature-Tracking), [Population plots](Feature-Population-plots), [Hazard model](Feature-Hazard-model)
