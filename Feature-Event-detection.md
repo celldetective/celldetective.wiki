@@ -3,45 +3,61 @@
 | Type | Feature |
 | Status | Partial |
 | Consistency | Divergent |
-| Availability | Released: `event_detection_models.py` and `classifier_widget.py` are unchanged since `v1.6.5`. `signals.py`, `detect_events.py` and `signal_windowing.py` carry changes on `dev` that this branch lacks. |
-| Verified at | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
-| Code | `celldetective/signals.py`, `celldetective/event_detection_models.py`, `celldetective/processes/detect_events.py`, `celldetective/utils/signal_windowing.py`, `celldetective/gui/classifier_widget.py` |
+| Availability | Released in `v1.6.5`. `dev` adds sliding windows for long tracks and one status rule (`utils/event_status.py`, `e5ce790`), not yet released. |
+| Verified at | `e5ce790` on `dev`, 2026-11-07 |
+| Code | `celldetective/signals.py`, `celldetective/event_detection_models.py`, `celldetective/processes/detect_events.py`, `celldetective/utils/signal_windowing.py`, `celldetective/utils/event_status.py`, `celldetective/measure.py`, `celldetective/gui/classifier_widget.py` |
 
 ## Summary
-Finds whether and when an event happens to each tracked cell, writing `class_<event>`, `t_<event>` and `status_<event>`. There are two routes: a deep learning model reads single-cell traces, or a user-written condition gives a binary signal, with a sigmoid fit for the time. Class 0 means event, 1 no event, 2 otherwise. Users can correct results in the [annotators](Feature-Annotators-and-viewers). The [events guide](https://celldetective.readthedocs.io/en/latest/signals-and-events.html) covers usage.
+Finds whether and when an event happens to each tracked cell, writing `class_<event>`, `t_<event>` and `status_<event>`. There are two routes:
+- **Model route:** a deep learning model reads single-cell traces.
+- **Condition route:** a user-written condition gives a per-frame binary signal, and a step function fit gives the time.
+
+Class 0 means the event was observed, 1 no event, and 2 "already happened before observation, or else". The Zenodo datasets use 2 for left-censored and noisy tracks, so models predict both. The condition route also uses 2 for unresolved cells (EVT-6). Users can correct results in the [annotators](Feature-Annotators-and-viewers). The [events guide](https://celldetective.readthedocs.io/en/latest/signals-and-events.html) covers usage. The planned changes are in [Concept-Event-classes-and-status](Concept-Event-classes-and-status).
 
 ## Completeness
 | Dimension | Rating | Evidence |
 |---|---|---|
-| Core behaviour | Partial | Both routes read. Long tracks are scanned by `predict_events_sliding_window`. Missing: pair event detection runs in the window's thread (`process_neighborhood`), and no pair model ships (`models/pair_signal_detection` holds only `blank`). |
+| Core behaviour | Partial | Both routes read. `predict_events_sliding_window` scans long tracks. Missing: pair event detection runs in the window's thread (`process_neighborhood`), and no pair model is in the zoo (`links/zenodo.json` lists `lysis_H_PI`, `lysis_PI_area`, `NucCond`). Edge cases mishandled: EVT-6 to EVT-9. |
 | Library API | Done | `analyze_signals`, `SignalDetectionModel`, `classify_cells_from_query`, `classify_tracks_from_query`, `interpret_track_classification`. |
-| GUI | Done | `ClassifierWidget` (44 tests in `test_classifier_widget.py`), and model choice in the process panel. |
-| Validation | Partial | `tests/test_signals.py` trains a model on sigmoid traces. Missing: no accuracy of shipped models against annotated events, and no test of the time estimated from conditions, was found. |
-| Tests | Partial | `test_signal_windowing.py` (8). CI run 37377429896 at `a8c6139` succeeded. Not run locally. Missing: `test_signals.py` holds 2 tests, and no test file names `analyze_signals`, `estimate_time`, `classify_irreversible_events` or `classify_transient_events`. |
-| User docs | Done | `signals-and-events.rst`, `detect-an-event-with-conditions.rst`. Windowing and `R²` statements match the code. |
+| GUI | Done | `ClassifierWidget` (tests in `tests/gui/test_classifier_widget.py`), and model choice in the process panel. Its R² default (0.75) differs from the library (0.5). |
+| Validation | Partial | `tests/test_signals.py` trains a model on sigmoid traces. Missing: no accuracy of shipped models against annotated events, and no check of the times from conditions, was found. |
+| Tests | Partial | `test_signal_windowing.py` (8), `test_event_status.py` (4), `test_signals.py` (2), `test_events.py` (1). On `dev` all 16 CI jobs succeeded (run 39024595709). Not run locally. Missing: no test calls `analyze_signals`, `estimate_time`, `classify_irreversible_events`, `classify_transient_events`, `classify_unique_states` or `classify_tracks_from_query`. |
+| User docs | Partial | `signals-and-events.rst`, `detect-an-event-with-conditions.rst`. The guide says R² 0.7 and that a failed fit leaves the cell "else" for correction. The code's default is 0.5 (0.75 in the GUI), and a failed fit goes through a median check instead. |
 | Changelog | Not assessed | Not traced. |
 
 ## Consistency
 | Aspect | Compared with | Rating | Evidence |
 |---|---|---|---|
-| Library and GUI | Each other | Divergent | `SignalAnalysisProcess.process_position` is a copy "adapted from analyze_signals". The two index tracks differently, and agree only because `clean_trajectories` sorts them. Fixes must be made twice: `dev` changes both files. |
-| Long tracks | Training | Minor drift | Inference scans all windows, while training cuts to the first and relabels later events "no event" (`truncate_training_signals`). The module docstring describes this as intended. |
-| Class 2 status | `dev` | Divergent | This branch sets `status` to 2 for class 2. `dev` (`e5ce790`) changes this; see [ANN-1](Feature-Annotators-and-viewers). |
+| Library and process | Each other | Divergent | `SignalAnalysisProcess.process_position` is a copy "adapted from analyze_signals". The two read the label differently, only the library adds the `"None"` channel, and they map results to tracks differently: by group order in the library, by ID in the process, which gives dropped tracks class 0 at t=0. See [Decision-0022](Decision-0022-One-implementation-of-model-event-detection). |
+| Status column | Model route vs condition route | Divergent | The model route and transient events write a step. Irreversible events and unique states leave the raw per-frame condition result (EVT-7). |
+| Meaning of class 2 | Zenodo datasets | Divergent | The datasets use 2 for left-censored and noisy tracks; the condition route uses it for failed fits and median-positive cells (EVT-6). Neither is the narrow meaning in the Zenodo text. |
+| R² default | Library, GUI, docs | Divergent | 0.5 in `estimate_time`, 0.75 in `r2_slider`, 0.7 in the guide. |
+| Padding | Training | Divergent | Training fills after a track with zeros. Inference holds the last value (EVT-2). |
+| Long tracks | Training | Minor drift | Inference scans all windows, while training cuts to the first window and relabels later events "no event" (`truncate_training_signals`). The module docstring describes this as intended. |
 
 ## Known limitations
 | ID | Limitation | Impact | Workaround | Evidence | Target |
 |---|---|---|---|---|---|
-| EVT-1 | On long tracks, a model reports the earliest detection across windows, and each track gets one event. | A repeated event is reduced to its first occurrence, and one early false detection replaces the real time. | Review in the annotator; use conditions for repeated events. | `signal_windowing.py` | None |
-| EVT-2 | Before its first frame a track reads as zeros, and after its last frame it holds its last value. | The network sees an artificial step. Suspected: cells appearing mid-movie are predicted less reliably. Not measured. | Check those cells. | `analyze_signals`, signal array filling | None |
+| EVT-1 | On long tracks, a model reports the earliest detection across windows, and each track gets one event. | A repeated event is reduced to its first occurrence, and one early false detection replaces the real time. | Review in the annotator; use conditions for repeated events. | `predict_events_sliding_window` | None |
+| EVT-2 | At inference, a track reads as zeros before its first frame and holds its last value after its last frame. Training fills both sides with zeros. | The tail the network sees differs from training. Suspected: cells that disappear mid-movie are predicted less reliably. Not measured. | Check those cells. | `analyze_signals`, `process_position`; `cast_signals_into_training_data`, `interpolate_signals` | None |
 | EVT-3 | With no explicit mapping, the first column whose name matches the required signal is used. | With similar column names, a model can read the wrong measurement. | Map channels explicitly. | `analyze_signals`, candidate selection | None |
 | EVT-4 | A model is tied to the signals, frame rate and cell system it was trained on, and nothing checks that. | Applied at another frame rate, it can shift times or miss events, without error. | Retrain or transfer. | No such check in `analyze_signals`; inference about use | None |
-| EVT-5 | Fits below the `R²` threshold return class 2 and no time. | Slow or noisy events leave the event group, which can bias survival and timing. | Lower the threshold knowingly, and annotate. | `estimate_time` | None |
+| EVT-5 | On the condition route, a fit below the R² threshold goes to a median check, which makes the cell class 1 (median status 0) or class 2 (median 1). | A slow or noisy event is counted as "no event" or "already happened", and leaves the event group. Class 2 now gives status 1 at every frame. This can bias survival and timing. | Lower the threshold knowingly, and annotate. | `classify_irreversible_events`, `estimate_time`, `classify_unique_states` | None |
+| EVT-6 | On the condition route, class 2 means "already happened", "fit failed" or "positive most of the time". | Cells that could not be resolved are mixed with left-censored ones and dropped from survival. | Annotate class 2 cells. | `estimate_time`, `classify_unique_states` | None |
+| EVT-7 | With the irreversible and unique-state options, `status_<event>` is the raw per-frame condition result, not a step from class and time. | Status-based plots differ between routes, and the status can flicker for a class 0 cell. | Rebuild status in the annotator. | `classify_irreversible_events`, `ClassifierWidget.submit_classification` | None |
+| EVT-8 | An event at frame 0, or a fitted time `<= 0`, gets status 0 at every frame and is dropped from survival. | Cells that changed at the start of the movie disappear from survival without a warning. | Annotate them as class 2. | `event_status` (`t0 > 0`), `switch_to_events`, `estimate_time` (no lower bound) | None |
+| EVT-9 | With the irreversible option, a cell positive from its first detection gets an event at its arrival, because status is set to 0 up to `t_firstdetection`. | Cells already past the event when they enter the field appear as events. From first detection as origin, their duration is about 0 and they are dropped from survival. | Annotate them as class 2. | `classify_irreversible_events` | None |
+| EVT-10 | The training loader sets annotated times `<= 0` to -1 but keeps class 0. | These examples teach the time regression an event with no time. | Annotate such cells as class 2. | `cast_signals_into_training_data` | None |
 
 ## Remaining work
-1. Bring in the `dev` changes when merging.
-2. Unit test `estimate_time` and the irreversible and transient classifiers.
-3. Run pair event detection in a process, as the single-cell route does.
-4. Merge the library and process routes.
+In the maintainer's order of interest, pending their review of the decisions:
+1. Class 2 as "no usable event time", with status NaN unless its time is set ([Decision-0020](Decision-0020-Class-2-means-no-usable-event-time)), status as a step ([Decision-0021](Decision-0021-Status-is-the-step-from-class-and-time)), transitions at the first observed frame ([Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2)), R² default ([Decision-0024](Decision-0024-One-R2-threshold-default)).
+2. One implementation of model detection ([Decision-0022](Decision-0022-One-implementation-of-model-event-detection)).
+3. Unit tests for `estimate_time` and for the irreversible, transient and unique-state classifiers, and a test that the library and the process give the same output.
+4. Run pair event detection in a process, as the single-cell route does.
+5. Store the frame rate and signal names with a model and warn on a mismatch (EVT-4).
+6. Padding (EVT-2) and repeated events (EVT-1): options in [Concept-Event-classes-and-status](Concept-Event-classes-and-status).
+7. Correct the guide's R² value and its description of failed fits (for `documentation-writer`).
 
 ## Related
-[Annotators and viewers](Feature-Annotators-and-viewers), [Model training](Feature-Model-training), [Population plots](Feature-Population-plots), [Hazard model](Feature-Hazard-model)
+[Concept-Event-classes-and-status](Concept-Event-classes-and-status), [Annotators and viewers](Feature-Annotators-and-viewers), [Model training](Feature-Model-training), [Tracking](Feature-Tracking), [Population plots](Feature-Population-plots), [Hazard model](Feature-Hazard-model)

@@ -37,6 +37,11 @@
 
 **Decisions**
 
+- [0024 One R2 threshold default](Decision-0024-One-R2-threshold-default)
+- [0023 Transition at first observed frame is class 2](Decision-0023-Transition-at-first-observed-frame-is-class-2)
+- [0022 One implementation of model event detection](Decision-0022-One-implementation-of-model-event-detection)
+- [0021 Status is the step from class and time](Decision-0021-Status-is-the-step-from-class-and-time)
+- [0020 Class 2 means no usable event time](Decision-0020-Class-2-means-no-usable-event-time)
 - [0019 One progress window for a list of corrections](Decision-0019-One-progress-window-for-a-list-of-corrections)
 - [0018 Model free background from the whole well](Decision-0018-Model-free-background-from-the-whole-well)
 - [0017 Black level in the fit](Decision-0017-Black-level-in-the-fit)
@@ -60,5 +65,6 @@
 **Concepts**
 
 - [Default tracker](Concept-Default-tracker)
+- [Event classes and status](Concept-Event-classes-and-status)
 - [More than two populations](Concept-More-than-two-populations)
 <!-- wiki:generated:end -->
