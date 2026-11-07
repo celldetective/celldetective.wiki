@@ -1,11 +1,11 @@
 | Field | Value |
 |---|---|
 | Type | Concept |
-| Status | Proposed |
+| Status | Accepted |
 | Updated | 2026-11-07 |
 | Verified at | `e5ce790` on `dev`, 2026-11-07 |
 
-This page brings together what was found when [Event detection](Feature-Event-detection) was checked against `dev`, and what the maintainer decided in an interview on 2026-11-07. The choices made are recorded as Proposed decisions, 0020 to 0024, awaiting the maintainer's review. The two model-route items at the end are agreed for this round, but how to fix them is still open.
+This page brings together what was found when [Event detection](Feature-Event-detection) was checked against `dev`, and what the maintainer decided in an interview on 2026-11-07. The choices made are recorded in Decisions 0020 to 0025, accepted by the maintainer on 2026-11-07 and implemented on branch `feat/event-classes-status`. The two model-route items at the end are agreed for this round, but how to fix them is still open.
 
 ## Problem
 A biologist reads `class_<event>`, `t_<event>` and `status_<event>` the same way whichever route produced them. On `dev`, they don't mean the same thing:
@@ -25,12 +25,13 @@ Survival (`switch_to_events`) drops class 2 and any event with `t <= 0` without 
 - Tables already in users' experiments hold the old encodings ([ANN-1](Feature-Annotators-and-viewers) is the same problem for class 2 status).
 - Biologists classify in the GUI (`ClassifierWidget`) and correct in the annotators, so a new class must show up in both.
 
-## Chosen in the interview (Proposed)
+## Decided
 - [Decision-0020](Decision-0020-Class-2-means-no-usable-event-time): class 2 means "no usable event time" (before observation, or unusable track), as in the datasets. No class 3. Status NaN for class 2 unless its time is set.
 - [Decision-0021](Decision-0021-Status-is-the-step-from-class-and-time): status is always the step. Raw values go to `inst_status_`.
 - [Decision-0022](Decision-0022-One-implementation-of-model-event-detection): one implementation for the library and the process.
 - [Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2): a transition at or before the first observed frame makes the cell class 2. The cell's origin is left to `class_firstdetection`.
 - [Decision-0024](Decision-0024-One-R2-threshold-default): R² default of 0.5 everywhere.
+- [Decision-0025](Decision-0025-Time-0-is-a-valid-event-time): time 0 is a valid event time; the first detection keeps the detection frame minus 1.
 
 ## Model route: padding (EVT-2)
 Checked on `dev`: training (`cast_signals_into_training_data`, then `interpolate_signals` with `fill_value=(0.0, 0.0)`) fills frames outside a track with zeros, before and after it. Inference (`analyze_signals`, `process_position`) fills with zeros before a track and with the last value after it. So the tail of a track a model sees at inference differs from what it saw in training.

@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | Type | Decision |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-11-07 |
 | Rationale source | Stated by maintainer |
 | Code | `celldetective/measure.py` (`estimate_time`, `interpret_track_classification`, `classify_tracks_from_query`), `celldetective/gui/classifier_widget.py` (`r2_slider`) |

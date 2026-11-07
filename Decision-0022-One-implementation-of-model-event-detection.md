@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | Type | Decision |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-11-07 |
 | Rationale source | Stated by maintainer |
 | Code | `celldetective/signals.py` (`analyze_signals`), `celldetective/processes/detect_events.py` (`SignalAnalysisProcess.process_position`) |

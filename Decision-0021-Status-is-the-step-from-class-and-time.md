@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | Type | Decision |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-11-07 |
 | Rationale source | Stated by maintainer |
 | Code | `celldetective/utils/event_status.py` (`write_event_status`), `celldetective/measure.py` (`interpret_track_classification`), `celldetective/gui/classifier_widget.py` |

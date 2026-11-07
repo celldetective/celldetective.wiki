@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | Type | Decision |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-11-07 |
 | Rationale source | Stated by maintainer |
 | Code | `celldetective/measure.py` (`estimate_time`, `classify_irreversible_events`, `classify_unique_states`), `celldetective/utils/signal_windowing.py` (`ELSE`), `celldetective/utils/event_status.py` (`event_status`), `celldetective/gui/interactive_timeseries_viewer.py` |
