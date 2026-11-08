@@ -24,6 +24,6 @@ The maintainer, on a first frame stored as the time of a class 2 cell: "i think 
 - A cell positive from the start and a track that could not be resolved now have the same class, time and status. Only `inst_status_<event>` tells them apart. [Decision-0020](Decision-0020-Class-2-means-no-usable-event-time) expected a difference in time and status.
 - `event_status` still gives the step to a class 2 cell with a time. Tables written before this change can hold such cells.
 
-**Not covered, open:** unique states and the first detection still write class 2 with other values. See "Open questions on consistency" in [Concept-Event-classes-and-status](Concept-Event-classes-and-status).
+Unique states and cells entering from the side were left out of this decision, and now follow it: [Decision-0030](Decision-0030-A-unique-state-has-no-event-time), [Decision-0031](Decision-0031-A-cell-entering-from-the-side-has-no-first-detection-time).
 
 See [Concept-Event-classes-and-status](Concept-Event-classes-and-status).

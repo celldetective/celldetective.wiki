@@ -66,8 +66,8 @@ Items 1 to 5, 7, 8 and 9 are implemented on branch `feat/event-classes-status`, 
 12. Open, found in review of the branch: the condition route names the time column with `class_attr.replace("class", "t")`, so a bare `class` gives `t` where every other route writes `t0` (`event_columns`). Aligning it renames an output column.
 13. Open, found in review of the branch: `log_pairs.txt` gets only the header lines of a pair run, not the warnings of the analysis.
 14. Done on the branch: a change at an observed arrival is an event with the time of the first detection ([Decision-0027](Decision-0027-Arrival-already-past-the-condition-is-an-event)), and survival leaves out a cell whose reference event was not observed ([Decision-0029](Decision-0029-Survival-needs-an-observed-reference)).
-15. Open: `measure_annotator` regenerates the first detection without the image shape for a table with no `status_firstdetection`, which skips the edge check.
-16. Open: seven consistency questions between the decisions, listed in [Concept-Event-classes-and-status](Concept-Event-classes-and-status).
+15. Done on the branch: `measure_annotator` only fills a missing `status_firstdetection` from the time, and no longer recomputes the class without the edge check.
+16. Done on the branch: the audit of Decisions 0020 to 0029, settled by the maintainer, see [Concept-Event-classes-and-status](Concept-Event-classes-and-status).
 
 ## Related
 [Concept-Event-classes-and-status](Concept-Event-classes-and-status), [Annotators and viewers](Feature-Annotators-and-viewers), [Model training](Feature-Model-training), [Tracking](Feature-Tracking), [Population plots](Feature-Population-plots), [Hazard model](Feature-Hazard-model)

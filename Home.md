@@ -58,6 +58,10 @@ A biologist's analysis moves through these steps, and each page says how finishe
 
 | Decision | Status | Date |
 |---|---|---|
+| [0033 New event classes are not prefilled as events](Decision-0033-New-event-classes-are-not-prefilled-as-events) | Accepted | 2026-11-08 |
+| [0032 Survival from the movie start leaves out side entries](Decision-0032-Survival-from-the-movie-start-leaves-out-side-entries) | Accepted | 2026-11-08 |
+| [0031 A cell entering from the side has no first detection time](Decision-0031-A-cell-entering-from-the-side-has-no-first-detection-time) | Accepted | 2026-11-08 |
+| [0030 A unique state has no event time](Decision-0030-A-unique-state-has-no-event-time) | Accepted | 2026-11-08 |
 | [0029 Survival needs an observed reference](Decision-0029-Survival-needs-an-observed-reference) | Accepted | 2026-11-08 |
 | [0028 Class 2 has no event time](Decision-0028-Class-2-has-no-event-time) | Accepted | 2026-11-08 |
 | [0027 Arrival already past the condition is an event](Decision-0027-Arrival-already-past-the-condition-is-an-event) | Accepted | 2026-11-08 |

@@ -5,10 +5,10 @@
 | Updated | 2026-11-08 |
 | Verified at | `e5ce790` on `dev`, 2026-11-07 |
 
-This page brings together what was found when [Event detection](Feature-Event-detection) was checked against `dev`, and what the maintainer decided in an interview on 2026-11-07. The choices made are recorded in Decisions 0020 to 0029, accepted by the maintainer and implemented on branch `feat/event-classes-status` ([PR #43](https://github.com/celldetective/celldetective/pull/43)). "Rules in force" gives the current result; the Decision pages give the reasons. The two model-route items at the end are agreed for this round, but how to fix them is still open.
+This page brings together what was found when [Event detection](Feature-Event-detection) was checked against `dev`, and what the maintainer decided in an interview on 2026-11-07. The choices made are recorded in Decisions 0020 to 0033, accepted by the maintainer and implemented on branch `feat/event-classes-status` ([PR #43](https://github.com/celldetective/celldetective/pull/43)). "Rules in force" gives the current result; the Decision pages give the reasons. The two model-route items at the end are agreed for this round, but how to fix them is still open.
 
 ## Rules in force
-Checked against branch `feat/event-classes-status` at `da67ee57`, 2026-11-08. Event times are frames of the movie, and each is the onset of its event. The tables do not record any delay before the movie started.
+Checked on 2026-11-08 against branch `feat/event-classes-status` at `31240b3e`. Event times are frames of the movie, and each is the onset of its event. The tables do not record any delay before the movie started.
 
 | Situation | Class | Time | Status | Survival from first detection |
 |---|---|---|---|---|
@@ -18,8 +18,11 @@ Checked against branch `feat/event-classes-status` at `da67ee57`, 2026-11-08. Ev
 | Past the condition on its first observed frame, arrival not observed (first frame of the movie, or entering from the side) | 2 | -1 | NaN | left out ([0023](Decision-0023-Transition-at-first-observed-frame-is-class-2), [0028](Decision-0028-Class-2-has-no-event-time)) |
 | Could not be resolved | 2 | -1 | NaN | left out ([0020](Decision-0020-Class-2-means-no-usable-event-time)) |
 | Arrival not observed, change seen later | 0 | fitted onset | step | left out, its time stays in the table ([0029](Decision-0029-Survival-needs-an-observed-reference)) |
+| Positive unique state | 2 | -1 | NaN | left out ([0030](Decision-0030-A-unique-state-has-no-event-time)) |
 
-The first detection is observed (class 0, the detection frame minus 1) for a cell that appears after the first frame, away from the edge. It is class 2 for a cell present on the first frame or first seen within `edge_threshold` of the border.
+The first detection is observed (class 0, the detection frame minus 1) for a cell that appears after the first frame, away from the edge. It is class 2 with time -1 for a cell present on the first frame or first seen within `edge_threshold` of the border ([0031](Decision-0031-A-cell-entering-from-the-side-has-no-first-detection-time)).
+
+Survival from the start of the movie counts every cell from frame 0, except those first seen near the border after the first frame ([0032](Decision-0032-Survival-from-the-movie-start-leaves-out-side-entries)).
 
 ## Problem
 A biologist reads `class_<event>`, `t_<event>` and `status_<event>` the same way whichever route produced them. On `dev`, they don't mean the same thing:
@@ -50,6 +53,10 @@ Survival (`switch_to_events`) drops class 2 and any event with `t <= 0` without 
 - [Decision-0028](Decision-0028-Class-2-has-no-event-time): the time column only holds onsets, so class 2 has time -1.
 - [Decision-0029](Decision-0029-Survival-needs-an-observed-reference): survival needs an observed reference event.
 - [Decision-0026](Decision-0026-Faster-than-a-frame-is-a-fast-event): superseded by 0027 and 0029.
+- [Decision-0030](Decision-0030-A-unique-state-has-no-event-time): a unique state has no event time.
+- [Decision-0031](Decision-0031-A-cell-entering-from-the-side-has-no-first-detection-time): a cell entering from the side has no first detection time.
+- [Decision-0032](Decision-0032-Survival-from-the-movie-start-leaves-out-side-entries): survival from the start of the movie leaves those cells out.
+- [Decision-0033](Decision-0033-New-event-classes-are-not-prefilled-as-events): new classes are not prefilled as events.
 
 ## Model route: padding (EVT-2)
 Checked on `dev`: training (`cast_signals_into_training_data`, then `interpolate_signals` with `fill_value=(0.0, 0.0)`) fills frames outside a track with zeros, before and after it. Inference (`analyze_signals`, `process_position`) fills with zeros before a track and with the last value after it. So the tail of a track a model sees at inference differs from what it saw in training.
@@ -76,16 +83,16 @@ This changes the table schema ([Table schema](Feature-Table-schema)) and every r
 
 **Recommendation:** A. Training still cuts tracks to the first window (`truncate_training_signals`), so a model has never learned "a second event after a first one". The extra times should be labelled as candidates, not as validated events.
 
-## Open questions on consistency
-An audit of Decisions 0020 to 0029 against each other and the branch, on 2026-11-08. Each needs the maintainer.
+## Consistency audit
+Decisions 0020 to 0029 were checked against each other and the branch on 2026-11-08. The maintainer settled each point:
 
-1. **Unique states break "class 2 has no time".** A positive unique state is class 2 with its first observed frame as time and status 1 (checked). Applying [Decision-0028](Decision-0028-Class-2-has-no-event-time) would blank the status of every positive cell, and such a cell is neither before observation nor unusable, the two meanings in [Decision-0020](Decision-0020-Class-2-means-no-usable-event-time).
-2. **The first detection breaks the status and time rules.** `write_first_detection_class` writes a status of 1 on every frame for a class 2 cell at time -1, where [Decision-0020](Decision-0020-Class-2-means-no-usable-event-time) gives NaN and [Decision-0021](Decision-0021-Status-is-the-step-from-class-and-time) says the status is built by `write_event_status`. A cell entering from the side is class 2 and keeps its time, against [Decision-0028](Decision-0028-Class-2-has-no-event-time). That time is also what hides its extrapolated rows, so it cannot simply become -1.
-3. **Survival from the start of the movie counts cells entering from the side.** The maintainer said such a cell "should not be included in survival study", without limiting it to one reference. [Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2) left it as a user choice.
-4. **[Decision-0027](Decision-0027-Arrival-already-past-the-condition-is-an-event) applies to the first detection only.** A cell past the condition on the frame right after an observed pre-event is class 2 with time -1 (checked), and pairs have no first detection. [Decision-0029](Decision-0029-Survival-needs-an-observed-reference), in contrast, applies to any reference.
-5. **Three conventions for an onset.** The first detection is the last frame without the cell, a fitted time falls between two frames, and a transient onset is the first positive frame. For a cell seen at frame F, a change at F gives a duration of 0, at F+1 about 1.5 for a fit and 2 for a transient.
-6. **The `0.1` prefill of the annotators is not an onset.** A new class prefilled as "event" gets time 0.1 on every cell, against "the time column only holds onsets". With no reference, survival counts each as an event (checked).
-7. **Two kinds of class 2 are no longer distinguishable** from class, time or status ([Decision-0028](Decision-0028-Class-2-has-no-event-time)). The maintainer's first preference was to split them. [Decision-0020](Decision-0020-Class-2-means-no-usable-event-time) kept one class to protect the Zenodo datasets.
+1. Unique states have no event time: [Decision-0030](Decision-0030-A-unique-state-has-no-event-time).
+2. A cell entering from the side has no first detection time: [Decision-0031](Decision-0031-A-cell-entering-from-the-side-has-no-first-detection-time). `status_firstdetection` stays a presence flag, the one status in class 2 that is not empty.
+3. Survival from the start of the movie leaves out cells entering from the side: [Decision-0032](Decision-0032-Survival-from-the-movie-start-leaves-out-side-entries).
+4. [Decision-0027](Decision-0027-Arrival-already-past-the-condition-is-an-event) stays limited to the first detection, while [Decision-0029](Decision-0029-Survival-needs-an-observed-reference) applies to any reference. Extending 0027 would need a stored link between events.
+5. The three conventions for an onset stay, and are documented in the user guide. The first detection is the last frame without the cell, a fitted time falls between two frames, and a transient onset is the first positive frame. A cell that changes as it appears has a duration of 0, and the next possible values are about 1.5 frames for a fit and 2 for a transient.
+6. The annotators no longer write an invented event time: [Decision-0033](Decision-0033-New-event-classes-are-not-prefilled-as-events).
+7. Class 2 stays one class. A cell positive from the start and a track that could not be resolved differ only in `inst_status_<event>`.
 
 ## Open questions
 - Should survival log how many cells it leaves out per class? Answered: yes, done on the branch.

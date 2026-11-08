@@ -19,7 +19,7 @@ The maintainer: "A cell entering a field of view from the side should not count 
 None recorded.
 
 ## Consequences
-- Survival from the start of the movie (reference 0) reads no reference event, so these cells are still counted there. Whether they should be is open: see "Open questions on consistency" in [Concept-Event-classes-and-status](Concept-Event-classes-and-status).
-- `measure_annotator` regenerates the first detection without the image shape for a table with no `status_firstdetection`, which skips the edge check and undoes this rule for those tables.
+- Survival from the start of the movie (reference 0) reads no reference event. Those cells are left out there by [Decision-0032](Decision-0032-Survival-from-the-movie-start-leaves-out-side-entries).
+- A cell entering from the side can still be counted from another reference event, when that event was observed ([Decision-0032](Decision-0032-Survival-from-the-movie-start-leaves-out-side-entries)).
 
 See [Concept-Event-classes-and-status](Concept-Event-classes-and-status).
