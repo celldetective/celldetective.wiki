@@ -3,7 +3,7 @@
 | Type | Feature |
 | Status | Partial |
 | Consistency | Divergent |
-| Availability | Released in `v1.6.5`. `dev` adds sliding windows for long tracks and one status rule (`utils/event_status.py`, `e5ce790`), not yet released. The planned changes are on branch `feat/event-classes-status`, uncommitted. |
+| Availability | Released in `v1.6.5`. `dev` adds sliding windows for long tracks and one status rule (`utils/event_status.py`, `e5ce790`), not yet released. The planned changes are on branch `feat/event-classes-status`, in [PR #43](https://github.com/celldetective/celldetective/pull/43). |
 | Verified at | `e5ce790` on `dev`, 2026-11-07 |
 | Code | `celldetective/signals.py`, `celldetective/event_detection_models.py`, `celldetective/processes/detect_events.py`, `celldetective/utils/signal_windowing.py`, `celldetective/utils/event_status.py`, `celldetective/measure.py`, `celldetective/gui/classifier_widget.py` |
 
@@ -52,7 +52,7 @@ Class 0 means the event was observed, 1 no event, and 2 "already happened before
 ## Remaining work
 Items 1 to 5, 7, 8 and 9 are implemented on branch `feat/event-classes-status`, off `dev` at `e5ce790`, proposed for merge into `dev`. That work is not assessed on this page, which describes `dev`. Unit tests were added. The GUI tests could not run locally, because PyQt5 fails to load in the test environment. Re-verify this page once the branch is merged.
 
-1. Done on the branch: class 2 as "no usable event time", with status NaN unless its time is set ([Decision-0020](Decision-0020-Class-2-means-no-usable-event-time)); status as a step ([Decision-0021](Decision-0021-Status-is-the-step-from-class-and-time)); transitions at the first observed frame ([Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2)); R² default ([Decision-0024](Decision-0024-One-R2-threshold-default)); time 0 as a valid event time ([Decision-0025](Decision-0025-Time-0-is-a-valid-event-time)). Addresses EVT-5 to EVT-10.
+1. Done on the branch: class 2 as "no usable event time", with time -1 and status NaN ([Decision-0020](Decision-0020-Class-2-means-no-usable-event-time), [Decision-0028](Decision-0028-Class-2-has-no-event-time)); status as a step ([Decision-0021](Decision-0021-Status-is-the-step-from-class-and-time)); transitions at the first observed frame ([Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2)); R² default ([Decision-0024](Decision-0024-One-R2-threshold-default)); time 0 as a valid event time ([Decision-0025](Decision-0025-Time-0-is-a-valid-event-time)). Addresses EVT-5 to EVT-10.
 2. Done on the branch: one implementation of model detection ([Decision-0022](Decision-0022-One-implementation-of-model-event-detection)). The pair route shares its prediction step and maps results by key, but still builds its signals separately.
 3. Done on the branch: unit tests for `estimate_time`, the irreversible, transient and unique-state classifiers, the library against the process, and the first detection.
 4. Done on the branch: pair event detection runs in a process (`PairSignalAnalysisProcess`), and the pair table now gets its status column.
@@ -65,8 +65,9 @@ Items 1 to 5, 7, 8 and 9 are implemented on branch `feat/event-classes-status`, 
 11. Open, found in review of the branch: shifting event times in the interactive signal viewer does not apply [Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2). Applying it on each key press would lose class 0 when a time is moved past the first frame and back, so it needs a choice on the interaction.
 12. Open, found in review of the branch: the condition route names the time column with `class_attr.replace("class", "t")`, so a bare `class` gives `t` where every other route writes `t0` (`event_columns`). Aligning it renames an output column.
 13. Open, found in review of the branch: `log_pairs.txt` gets only the header lines of a pair run, not the warnings of the analysis.
-14. Done on the branch: survival counts a transition faster than a frame after an observed arrival as a fast event, and leaves out a cell whose reference event was not observed ([Decision-0026](Decision-0026-Faster-than-a-frame-is-a-fast-event)).
+14. Done on the branch: a change at an observed arrival is an event with the time of the first detection ([Decision-0027](Decision-0027-Arrival-already-past-the-condition-is-an-event)), and survival leaves out a cell whose reference event was not observed ([Decision-0029](Decision-0029-Survival-needs-an-observed-reference)).
 15. Open: `measure_annotator` regenerates the first detection without the image shape for a table with no `status_firstdetection`, which skips the edge check.
+16. Open: seven consistency questions between the decisions, listed in [Concept-Event-classes-and-status](Concept-Event-classes-and-status).
 
 ## Related
 [Concept-Event-classes-and-status](Concept-Event-classes-and-status), [Annotators and viewers](Feature-Annotators-and-viewers), [Model training](Feature-Model-training), [Tracking](Feature-Tracking), [Population plots](Feature-Population-plots), [Hazard model](Feature-Hazard-model)

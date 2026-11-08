@@ -2,10 +2,24 @@
 |---|---|
 | Type | Concept |
 | Status | Accepted |
-| Updated | 2026-11-07 |
+| Updated | 2026-11-08 |
 | Verified at | `e5ce790` on `dev`, 2026-11-07 |
 
-This page brings together what was found when [Event detection](Feature-Event-detection) was checked against `dev`, and what the maintainer decided in an interview on 2026-11-07. The choices made are recorded in Decisions 0020 to 0025, accepted by the maintainer on 2026-11-07 and implemented on branch `feat/event-classes-status`. The two model-route items at the end are agreed for this round, but how to fix them is still open.
+This page brings together what was found when [Event detection](Feature-Event-detection) was checked against `dev`, and what the maintainer decided in an interview on 2026-11-07. The choices made are recorded in Decisions 0020 to 0029, accepted by the maintainer and implemented on branch `feat/event-classes-status` ([PR #43](https://github.com/celldetective/celldetective/pull/43)). "Rules in force" gives the current result; the Decision pages give the reasons. The two model-route items at the end are agreed for this round, but how to fix them is still open.
+
+## Rules in force
+Checked against branch `feat/event-classes-status` at `da67ee57`, 2026-11-08. Event times are frames of the movie, and each is the onset of its event. The tables do not record any delay before the movie started.
+
+| Situation | Class | Time | Status | Survival from first detection |
+|---|---|---|---|---|
+| Not past the condition on any observed frame | 1 | -1 | 0 | censored at the end of the track, if the arrival was observed |
+| Change seen after the first observed frame | 0 | fitted onset | step | counted, if the arrival was observed |
+| Past the condition on its first observed frame, arrival observed | 0 | `t_firstdetection` | step | counted, duration 0 ([0027](Decision-0027-Arrival-already-past-the-condition-is-an-event)) |
+| Past the condition on its first observed frame, arrival not observed (first frame of the movie, or entering from the side) | 2 | -1 | NaN | left out ([0023](Decision-0023-Transition-at-first-observed-frame-is-class-2), [0028](Decision-0028-Class-2-has-no-event-time)) |
+| Could not be resolved | 2 | -1 | NaN | left out ([0020](Decision-0020-Class-2-means-no-usable-event-time)) |
+| Arrival not observed, change seen later | 0 | fitted onset | step | left out, its time stays in the table ([0029](Decision-0029-Survival-needs-an-observed-reference)) |
+
+The first detection is observed (class 0, the detection frame minus 1) for a cell that appears after the first frame, away from the edge. It is class 2 for a cell present on the first frame or first seen within `edge_threshold` of the border.
 
 ## Problem
 A biologist reads `class_<event>`, `t_<event>` and `status_<event>` the same way whichever route produced them. On `dev`, they don't mean the same thing:
@@ -26,12 +40,16 @@ Survival (`switch_to_events`) drops class 2 and any event with `t <= 0` without 
 - Biologists classify in the GUI (`ClassifierWidget`) and correct in the annotators, so a new class must show up in both.
 
 ## Decided
-- [Decision-0020](Decision-0020-Class-2-means-no-usable-event-time): class 2 means "no usable event time" (before observation, or unusable track), as in the datasets. No class 3. Status NaN for class 2 unless its time is set.
+- [Decision-0020](Decision-0020-Class-2-means-no-usable-event-time): class 2 means "no usable event time" (before observation, or unusable track), as in the datasets. No class 3. Status NaN for class 2, amended by Decision-0028.
 - [Decision-0021](Decision-0021-Status-is-the-step-from-class-and-time): status is always the step. Raw values go to `inst_status_`.
 - [Decision-0022](Decision-0022-One-implementation-of-model-event-detection): one implementation for the library and the process.
-- [Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2): a transition at or before the first observed frame makes the cell class 2. The cell's origin is left to `class_firstdetection`.
+- [Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2): a transition at or before the first observed frame makes the cell class 2, when the arrival was not observed.
 - [Decision-0024](Decision-0024-One-R2-threshold-default): R² default of 0.5 everywhere.
 - [Decision-0025](Decision-0025-Time-0-is-a-valid-event-time): time 0 is a valid event time; the first detection keeps the detection frame minus 1.
+- [Decision-0027](Decision-0027-Arrival-already-past-the-condition-is-an-event): a change at an observed arrival is an event with the time of the first detection.
+- [Decision-0028](Decision-0028-Class-2-has-no-event-time): the time column only holds onsets, so class 2 has time -1.
+- [Decision-0029](Decision-0029-Survival-needs-an-observed-reference): survival needs an observed reference event.
+- [Decision-0026](Decision-0026-Faster-than-a-frame-is-a-fast-event): superseded by 0027 and 0029.
 
 ## Model route: padding (EVT-2)
 Checked on `dev`: training (`cast_signals_into_training_data`, then `interpolate_signals` with `fill_value=(0.0, 0.0)`) fills frames outside a track with zeros, before and after it. Inference (`analyze_signals`, `process_position`) fills with zeros before a track and with the last value after it. So the tail of a track a model sees at inference differs from what it saw in training.
@@ -57,6 +75,17 @@ Keep `t_<event>` as the earliest event, and add a column such as `t_<event>_all`
 This changes the table schema ([Table schema](Feature-Table-schema)) and every reader. It is not recommended.
 
 **Recommendation:** A. Training still cuts tracks to the first window (`truncate_training_signals`), so a model has never learned "a second event after a first one". The extra times should be labelled as candidates, not as validated events.
+
+## Open questions on consistency
+An audit of Decisions 0020 to 0029 against each other and the branch, on 2026-11-08. Each needs the maintainer.
+
+1. **Unique states break "class 2 has no time".** A positive unique state is class 2 with its first observed frame as time and status 1 (checked). Applying [Decision-0028](Decision-0028-Class-2-has-no-event-time) would blank the status of every positive cell, and such a cell is neither before observation nor unusable, the two meanings in [Decision-0020](Decision-0020-Class-2-means-no-usable-event-time).
+2. **The first detection breaks the status and time rules.** `write_first_detection_class` writes a status of 1 on every frame for a class 2 cell at time -1, where [Decision-0020](Decision-0020-Class-2-means-no-usable-event-time) gives NaN and [Decision-0021](Decision-0021-Status-is-the-step-from-class-and-time) says the status is built by `write_event_status`. A cell entering from the side is class 2 and keeps its time, against [Decision-0028](Decision-0028-Class-2-has-no-event-time). That time is also what hides its extrapolated rows, so it cannot simply become -1.
+3. **Survival from the start of the movie counts cells entering from the side.** The maintainer said such a cell "should not be included in survival study", without limiting it to one reference. [Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2) left it as a user choice.
+4. **[Decision-0027](Decision-0027-Arrival-already-past-the-condition-is-an-event) applies to the first detection only.** A cell past the condition on the frame right after an observed pre-event is class 2 with time -1 (checked), and pairs have no first detection. [Decision-0029](Decision-0029-Survival-needs-an-observed-reference), in contrast, applies to any reference.
+5. **Three conventions for an onset.** The first detection is the last frame without the cell, a fitted time falls between two frames, and a transient onset is the first positive frame. For a cell seen at frame F, a change at F gives a duration of 0, at F+1 about 1.5 for a fit and 2 for a transient.
+6. **The `0.1` prefill of the annotators is not an onset.** A new class prefilled as "event" gets time 0.1 on every cell, against "the time column only holds onsets". With no reference, survival counts each as an event (checked).
+7. **Two kinds of class 2 are no longer distinguishable** from class, time or status ([Decision-0028](Decision-0028-Class-2-has-no-event-time)). The maintainer's first preference was to split them. [Decision-0020](Decision-0020-Class-2-means-no-usable-event-time) kept one class to protect the Zenodo datasets.
 
 ## Open questions
 - Should survival log how many cells it leaves out per class? Answered: yes, done on the branch.

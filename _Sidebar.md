@@ -37,6 +37,9 @@
 
 **Decisions**
 
+- [0029 Survival needs an observed reference](Decision-0029-Survival-needs-an-observed-reference)
+- [0028 Class 2 has no event time](Decision-0028-Class-2-has-no-event-time)
+- [0027 Arrival already past the condition is an event](Decision-0027-Arrival-already-past-the-condition-is-an-event)
 - [0026 Faster than a frame is a fast event](Decision-0026-Faster-than-a-frame-is-a-fast-event)
 - [0025 Time 0 is a valid event time](Decision-0025-Time-0-is-a-valid-event-time)
 - [0024 One R2 threshold default](Decision-0024-One-R2-threshold-default)

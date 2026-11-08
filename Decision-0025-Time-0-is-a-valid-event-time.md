@@ -21,7 +21,7 @@ The maintainer chose to keep the minus-1 convention rather than move the time to
 - Keep the 0.01: not chosen. It made a cell first seen at frame 1 the only one whose status was 0 at its time of appearance.
 
 ## Consequences
-- Survival counts an event at time 0 when it is after the cell's first observed frame, for example a time of first detection of 0 used as an event. A class 0 time at or before the first observed frame is made class 2 on every route ([Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2)).
+- Survival counts an event at time 0 when it is after the cell's first observed frame, for example a time of first detection of 0 used as an event. A class 0 time at or before the first observed frame is made class 2 on every route ([Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2)), unless the arrival of the cell was observed ([Decision-0027](Decision-0027-Arrival-already-past-the-condition-is-an-event)), which gives a survival time of 0.
 - Tables written before keep 0.01 for those cells, a difference of 0.01 frame in their durations.
 - A cell first seen at frame 1 has status 1 from frame 0, as any later appearance has status 1 from its frame minus 1.
 

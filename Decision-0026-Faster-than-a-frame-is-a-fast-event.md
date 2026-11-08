@@ -1,10 +1,12 @@
 | Field | Value |
 |---|---|
 | Type | Decision |
-| Status | Accepted |
+| Status | Superseded |
 | Date | 2026-11-08 |
 | Rationale source | Stated by maintainer |
 | Code | `celldetective/events.py` (`switch_to_events`, `compute_survival`) |
+
+> **Superseded on 2026-11-08.** The cell it describes is now class 0 with the time of its first detection ([Decision-0027](Decision-0027-Arrival-already-past-the-condition-is-an-event)), so survival no longer has a special case for class 2. The rule on an unobserved reference moved to [Decision-0029](Decision-0029-Survival-needs-an-observed-reference).
 
 ## Context
 [Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2) makes a transition at or before a cell's first observed frame class 2, with that frame as time, and survival left those cells out. That is right for a cell already past the condition on the first frame of the movie. It is not for a cell whose arrival was observed: not visible at one frame, and already past the condition at the next. Both events lie within the same frame interval, so its delay is between 0 and 1 frame. Survival also did not read the class of its reference event, so a cell entering the field of view from the side, class 2 for first detection but keeping its time, was counted from that time.

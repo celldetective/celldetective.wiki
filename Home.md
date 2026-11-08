@@ -33,7 +33,7 @@ A biologist's analysis moves through these steps, and each page says how finishe
 | [Batch processing](Feature-Batch-processing) | Partial | Divergent | Released: `unified_process.py`, `workers.py` and `log_manager.py` are unchanged since `v1.6.5`. `process_block.py` differs on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Contact survival](Feature-Contact-survival) | Partial | Minor drift | Uncommitted working tree only: on no branch and not pushed. | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-02 |
 | [Demos and datasets](Feature-Demos-and-datasets) | Partial | Minor drift | Released: `processes/downloader.py` and `links/zenodo.json` are unchanged since `v1.6.5`. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
-| [Event detection](Feature-Event-detection) | Partial | Divergent | Released in `v1.6.5`. `dev` adds sliding windows for long tracks and one status rule (`utils/event_status.py`, `e5ce790`), not yet released. The planned changes are on branch `feat/event-classes-status`, uncommitted. | `e5ce790` on `dev`, 2026-11-07 |
+| [Event detection](Feature-Event-detection) | Partial | Divergent | Released in `v1.6.5`. `dev` adds sliding windows for long tracks and one status rule (`utils/event_status.py`, `e5ce790`), not yet released. The planned changes are on branch `feat/event-classes-status`, in [PR #43](https://github.com/celldetective/celldetective/pull/43). | `e5ce790` on `dev`, 2026-11-07 |
 | [Experiment projects](Feature-Experiment-projects) | Partial | Minor drift | Released: `configure_new_exp.py`, `control_panel.py` and `InitWindow.py` are unchanged since `v1.6.5`. `utils/experiment.py` differs on both `dev` and this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [GUI foundations](Feature-GUI-foundations) | Partial | Minor drift | Released. Since `v1.6.5`, `control_panel_block.py` and `components.py` changed on this branch, and `figure_canvas.py` and `gui_utils.py` have uncommitted changes. | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Hazard model](Feature-Hazard-model) | Partial | Divergent | Branch `feat/contact-hazard-synthetic` only: not on `main` or `dev`, in no tag. Lag scan, delay range and event rates are uncommitted | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-02 |
@@ -58,7 +58,10 @@ A biologist's analysis moves through these steps, and each page says how finishe
 
 | Decision | Status | Date |
 |---|---|---|
-| [0026 Faster than a frame is a fast event](Decision-0026-Faster-than-a-frame-is-a-fast-event) | Accepted | 2026-11-08 |
+| [0029 Survival needs an observed reference](Decision-0029-Survival-needs-an-observed-reference) | Accepted | 2026-11-08 |
+| [0028 Class 2 has no event time](Decision-0028-Class-2-has-no-event-time) | Accepted | 2026-11-08 |
+| [0027 Arrival already past the condition is an event](Decision-0027-Arrival-already-past-the-condition-is-an-event) | Accepted | 2026-11-08 |
+| [0026 Faster than a frame is a fast event](Decision-0026-Faster-than-a-frame-is-a-fast-event) | Superseded | 2026-11-08 |
 | [0025 Time 0 is a valid event time](Decision-0025-Time-0-is-a-valid-event-time) | Accepted | 2026-11-07 |
 | [0024 One R2 threshold default](Decision-0024-One-R2-threshold-default) | Accepted | 2026-11-07 |
 | [0023 Transition at first observed frame is class 2](Decision-0023-Transition-at-first-observed-frame-is-class-2) | Accepted | 2026-11-07 |
@@ -90,7 +93,7 @@ A biologist's analysis moves through these steps, and each page says how finishe
 | Concept | Status | Updated |
 |---|---|---|
 | [Default tracker](Concept-Default-tracker) | Exploring | 2026-11-03 |
-| [Event classes and status](Concept-Event-classes-and-status) | Accepted | 2026-11-07 |
+| [Event classes and status](Concept-Event-classes-and-status) | Accepted | 2026-11-08 |
 | [More than two populations](Concept-More-than-two-populations) | Exploring | 2026-11-02 |
 
 See also [Known limitations](Known-Limitations).

@@ -6,6 +6,8 @@
 | Rationale source | Stated by maintainer |
 | Code | `celldetective/measure.py` (`estimate_time`, `classify_irreversible_events`, `classify_unique_states`), `celldetective/utils/signal_windowing.py` (`ELSE`), `celldetective/utils/event_status.py` (`event_status`), `celldetective/gui/interactive_timeseries_viewer.py` |
 
+> **Amended on 2026-11-08** by [Decision-0028](Decision-0028-Class-2-has-no-event-time): a class 2 cell no longer gets the first observed frame as time. It has time -1 and status NaN. The meaning of class 2 is unchanged.
+
 ## Context
 On `dev` (`e5ce790`), class 2 has three meanings on the condition route: the event had already happened, the time fit failed (`estimate_time`), and "positive most of the time" (`classify_unique_states`). Since `e5ce790`, `event_status` gives class 2 a status of 1 at every frame, so a cell whose fit failed reads as already past the event.
 

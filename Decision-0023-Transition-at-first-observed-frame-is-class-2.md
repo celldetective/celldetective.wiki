@@ -6,6 +6,8 @@
 | Rationale source | Stated by maintainer |
 | Code | `celldetective/measure.py` (`estimate_time`, `classify_irreversible_events`), `celldetective/utils/event_status.py` (`event_status`), `celldetective/events.py` (`switch_to_events`), `celldetective/tracking.py` (`compute_first_detection`) |
 
+> **Amended on 2026-11-08.** The rule stands when the arrival of the cell was not observed, but such a cell now has time -1 and status NaN ([Decision-0028](Decision-0028-Class-2-has-no-event-time)), not the first observed frame. When the arrival was observed, the change is an event at the time of the first detection ([Decision-0027](Decision-0027-Arrival-already-past-the-condition-is-an-event)). The event class therefore does depend on the first detection in that case, and survival reads the class of the reference only since [Decision-0029](Decision-0029-Survival-needs-an-observed-reference).
+
 ## Context
 On `dev` (`e5ce790`), a transition at or before a cell's first observed frame is handled inconsistently:
 - A class 0 time of 0 or less should be impossible: an event is seen as a change, which needs at least one observed frame before it. The code can still produce one (`estimate_time`, below), and `event_status` (`t0 > 0`) then gives the cell a status of 0 at every frame.
@@ -29,7 +31,7 @@ From the maintainer, on cells that arrive mid-movie: "if it comes from a side of
 
 ## Consequences
 - A change at or before the first observed frame is class 2 and survival leaves it out as left-censored, unless it follows an observed arrival by at most one frame ([Decision-0026](Decision-0026-Faster-than-a-frame-is-a-fast-event)). An event at time 0 after the first observed frame is counted ([Decision-0025](Decision-0025-Time-0-is-a-valid-event-time)).
-- The maintainer later asked for the same rule on the model and annotator routes ("go for consistency"). `resolve_unobserved_events` in `celldetective/utils/event_status.py` applies it after model detection, single and pair, and when an annotation is saved, with a warning in the annotator. The training loader makes a class 0 at time `<= 0` class 2.
+- The maintainer later asked for the same rule on the model and annotator routes ("go for consistency"). `resolve_unobserved_events` in `celldetective/utils/event_status.py` applies it after model detection, single and pair, and when an annotation is saved, with a warning in the annotator. The training loader applies it against the first observed frame of each sample.
 - A cell that came in from the edge negative and later turns positive is still class 0. Its duration is usable only if survival uses `t_firstdetection` as origin, which excludes it through `class_firstdetection`. From frame 0 as origin, it counts as observed since frame 0, which it was not. This remains a user choice in the survival window.
 - The time of these cells is set to the transition frame, not -1, so their status is 1 from it on. A class 2 cell with time -1 has status NaN ([Decision-0020](Decision-0020-Class-2-means-no-usable-event-time)).
 - Reviewed with this change: the training loader makes an annotated event at or before frame 0 class 2, as `random_time_shift` does. The `0.01` in `compute_first_detection` is removed ([Decision-0025](Decision-0025-Time-0-is-a-valid-event-time)). The `0.1` prefill of the event annotator is kept: a class 0 prefill needs a time, and none exists.
