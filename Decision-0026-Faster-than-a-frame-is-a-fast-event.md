@@ -2,6 +2,7 @@
 |---|---|
 | Type | Decision |
 | Status | Superseded |
+| Superseded by | [Decision-0027-Arrival-already-past-the-condition-is-an-event](Decision-0027-Arrival-already-past-the-condition-is-an-event) |
 | Date | 2026-11-08 |
 | Rationale source | Stated by maintainer |
 | Code | `celldetective/events.py` (`switch_to_events`, `compute_survival`) |
