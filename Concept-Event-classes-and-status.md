@@ -5,10 +5,10 @@
 | Updated | 2026-11-08 |
 | Verified at | `e5ce790` on `dev`, 2026-11-07 |
 
-This page brings together what was found when [Event detection](Feature-Event-detection) was checked against `dev`, and what the maintainer decided in an interview on 2026-11-07. The choices made are recorded in Decisions 0020 to 0033, accepted by the maintainer and implemented on branch `feat/event-classes-status` ([PR #43](https://github.com/celldetective/celldetective/pull/43)). "Rules in force" gives the current result; the Decision pages give the reasons. The two model-route items at the end are agreed for this round, but how to fix them is still open.
+This page brings together what was found when [Event detection](Feature-Event-detection) was checked against `dev` at `e5ce790`, and what the maintainer decided in an interview on 2026-11-07. The choices made are recorded in Decisions 0020 to 0033, accepted by the maintainer and implemented on `dev` since 2026-11-08 ([PR #43](https://github.com/celldetective/celldetective/pull/43), merge commit `ec03c21d`). "Rules in force" gives the current result; the Decision pages give the reasons. The two model-route items at the end are agreed for this round, but how to fix them is still open.
 
 ## Rules in force
-Checked on 2026-11-08 against branch `feat/event-classes-status` at `31240b3e`. Event times are frames of the movie, and each is the onset of its event. The tables do not record any delay before the movie started.
+Checked on 2026-11-08 against `31240b3e`, whose code is identical to `dev` at the merge commit `ec03c21d`. Event times are frames of the movie, and each is the onset of its event. The tables do not record any delay before the movie started.
 
 | Situation | Class | Time | Status | Survival from first detection |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ The first detection is observed (class 0, the detection frame minus 1) for a cel
 Survival from the start of the movie counts every cell from frame 0, except those first seen near the border after the first frame ([0032](Decision-0032-Survival-from-the-movie-start-leaves-out-side-entries)).
 
 ## Problem
-A biologist reads `class_<event>`, `t_<event>` and `status_<event>` the same way whichever route produced them. On `dev`, they don't mean the same thing:
+A biologist reads `class_<event>`, `t_<event>` and `status_<event>` the same way whichever route produced them. On `dev` at `e5ce790`, before these decisions, they didn't mean the same thing:
 
 | Column | Model route | Condition route | Evidence |
 |---|---|---|---|
@@ -35,7 +35,7 @@ A biologist reads `class_<event>`, `t_<event>` and `status_<event>` the same way
 | Cell positive when it appears | As predicted | Fitted as an event at arrival | `classify_irreversible_events` sets status 0 up to `t_firstdetection` |
 | R² default | N/A | 0.5 library, 0.75 GUI, 0.7 in the docs | `estimate_time`, `r2_slider`, `detect-an-event-with-conditions.rst` |
 
-Survival (`switch_to_events`) drops class 2 and any event with `t <= 0` without a warning. Since `e5ce790`, a failed fit reads as "already happened" in the status.
+At that commit, survival (`switch_to_events`) dropped class 2 and any event with `t <= 0` without a warning, and a failed fit read as "already happened" in the status.
 
 ## Constraints
 - The signal datasets and models on Zenodo encode three classes, 0, 1 and 2, The record describes 2 as "already occurred prior to observation", but the maintainer states that the annotations also put noisy tracks in class 2, as the annotator's "Left-censored/Else" button allows. The maintainer asked not to make them obsolete. Retraining is acceptable if it is worth it.
@@ -59,7 +59,7 @@ Survival (`switch_to_events`) drops class 2 and any event with `t <= 0` without 
 - [Decision-0033](Decision-0033-New-event-classes-are-not-prefilled-as-events): new classes are not prefilled as events.
 
 ## Model route: padding (EVT-2)
-Checked on `dev`: training (`cast_signals_into_training_data`, then `interpolate_signals` with `fill_value=(0.0, 0.0)`) fills frames outside a track with zeros, before and after it. Inference (`analyze_signals`, `process_position`) fills with zeros before a track and with the last value after it. So the tail of a track a model sees at inference differs from what it saw in training.
+Checked on `dev` at `e5ce790`: training (`cast_signals_into_training_data`, then `interpolate_signals` with `fill_value=(0.0, 0.0)`) fills frames outside a track with zeros, before and after it. Inference (`analyze_signals`, `process_position`) fills with zeros before a track and with the last value after it. So the tail of a track a model sees at inference differs from what it saw in training.
 
 ### Option A: make inference pad like training
 Zeros after the track too. This needs no retraining and matches the models already trained. The model would still see an artificial drop at the end of every track that ends before the movie does.
@@ -95,7 +95,7 @@ Decisions 0020 to 0029 were checked against each other and the branch on 2026-11
 7. Class 2 stays one class. A cell positive from the start and a track that could not be resolved differ only in `inst_status_<event>`.
 
 ## Open questions
-- Should survival log how many cells it leaves out per class? Answered: yes, done on the branch.
+- Should survival log how many cells it leaves out per class? Answered: yes, done in [PR #43](https://github.com/celldetective/celldetective/pull/43).
 - A model trained at another frame rate (EVT-4): answered by the maintainer, a warning only for now ("later we could imagine standardizing timeseries to a target framerate like we do with pixel size on segmentation, but not now").
 - Padding: which option, after measuring. Maintainer, after that measurement.
 - Repeated events: the column name, and the tolerance for merging detections from overlapping windows. Maintainer.
