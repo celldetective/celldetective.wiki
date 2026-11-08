@@ -65,6 +65,8 @@ Items 1 to 5, 7, 8 and 9 are implemented on branch `feat/event-classes-status`, 
 11. Open, found in review of the branch: shifting event times in the interactive signal viewer does not apply [Decision-0023](Decision-0023-Transition-at-first-observed-frame-is-class-2). Applying it on each key press would lose class 0 when a time is moved past the first frame and back, so it needs a choice on the interaction.
 12. Open, found in review of the branch: the condition route names the time column with `class_attr.replace("class", "t")`, so a bare `class` gives `t` where every other route writes `t0` (`event_columns`). Aligning it renames an output column.
 13. Open, found in review of the branch: `log_pairs.txt` gets only the header lines of a pair run, not the warnings of the analysis.
+14. Done on the branch: survival counts a transition faster than a frame after an observed arrival as a fast event, and leaves out a cell whose reference event was not observed ([Decision-0026](Decision-0026-Faster-than-a-frame-is-a-fast-event)).
+15. Open: `measure_annotator` regenerates the first detection without the image shape for a table with no `status_firstdetection`, which skips the edge check.
 
 ## Related
 [Concept-Event-classes-and-status](Concept-Event-classes-and-status), [Annotators and viewers](Feature-Annotators-and-viewers), [Model training](Feature-Model-training), [Tracking](Feature-Tracking), [Population plots](Feature-Population-plots), [Hazard model](Feature-Hazard-model)

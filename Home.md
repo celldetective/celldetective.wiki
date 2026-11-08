@@ -58,6 +58,7 @@ A biologist's analysis moves through these steps, and each page says how finishe
 
 | Decision | Status | Date |
 |---|---|---|
+| [0026 Faster than a frame is a fast event](Decision-0026-Faster-than-a-frame-is-a-fast-event) | Accepted | 2026-11-08 |
 | [0025 Time 0 is a valid event time](Decision-0025-Time-0-is-a-valid-event-time) | Accepted | 2026-11-07 |
 | [0024 One R2 threshold default](Decision-0024-One-R2-threshold-default) | Accepted | 2026-11-07 |
 | [0023 Transition at first observed frame is class 2](Decision-0023-Transition-at-first-observed-frame-is-class-2) | Accepted | 2026-11-07 |
