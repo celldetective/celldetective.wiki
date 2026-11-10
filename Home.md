@@ -33,7 +33,7 @@ A biologist's analysis moves through these steps, and each page says how finishe
 | [Batch processing](Feature-Batch-processing) | Partial | Divergent | Released: `unified_process.py`, `workers.py` and `log_manager.py` are unchanged since `v1.6.5`. `process_block.py` differs on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Contact survival](Feature-Contact-survival) | Partial | Minor drift | Uncommitted working tree only: on no branch and not pushed. | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-02 |
 | [Demos and datasets](Feature-Demos-and-datasets) | Partial | Minor drift | Released: `processes/downloader.py` and `links/zenodo.json` are unchanged since `v1.6.5`. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
-| [Event detection](Feature-Event-detection) | Partial | Divergent | Released in `v1.6.5`. `dev` adds sliding windows for long tracks, one status rule, and since `ec03c21d` the changes of [PR #43](https://github.com/celldetective/celldetective/pull/43). None of these is released yet. | `ec03c21d` on `dev`, 2026-11-08 |
+| [Event detection](Feature-Event-detection) | Partial | Divergent | Released in `v1.6.5`. `dev` adds sliding windows for long tracks, one status rule, and since `ec03c21d` the changes of [PR #43](https://github.com/celldetective/celldetective/pull/43). None of these is released yet. Fixes for the open items are on branch `fix/event-open-points`, uncommitted, not on `dev` (see Remaining work). | `ec03c21d` on `dev`, 2026-11-08 |
 | [Experiment projects](Feature-Experiment-projects) | Partial | Minor drift | Released: `configure_new_exp.py`, `control_panel.py` and `InitWindow.py` are unchanged since `v1.6.5`. `utils/experiment.py` differs on both `dev` and this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [GUI foundations](Feature-GUI-foundations) | Partial | Minor drift | Released. Since `v1.6.5`, `control_panel_block.py` and `components.py` changed on this branch, and `figure_canvas.py` and `gui_utils.py` have uncommitted changes. | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Hazard model](Feature-Hazard-model) | Partial | Divergent | Branch `feat/contact-hazard-synthetic` only: not on `main` or `dev`, in no tag. Lag scan, delay range and event rates are uncommitted | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-02 |
@@ -58,6 +58,10 @@ A biologist's analysis moves through these steps, and each page says how finishe
 
 | Decision | Status | Date |
 |---|---|---|
+| [0037 Repeat edge values in training and inference](Decision-0037-Repeat-edge-values-in-training-and-inference) | Accepted | 2026-11-09 |
+| [0036 A pair model runs on chosen populations](Decision-0036-A-pair-model-runs-on-chosen-populations) | Proposed | 2026-11-09 |
+| [0035 Long tracks keep the earliest event](Decision-0035-Long-tracks-keep-the-earliest-event) | Accepted | 2026-11-08 |
+| [0034 Viewer time shifts resolve on save](Decision-0034-Viewer-time-shifts-resolve-on-save) | Accepted | 2026-11-08 |
 | [0033 New event classes are not prefilled as events](Decision-0033-New-event-classes-are-not-prefilled-as-events) | Accepted | 2026-11-08 |
 | [0032 Survival from the movie start leaves out side entries](Decision-0032-Survival-from-the-movie-start-leaves-out-side-entries) | Accepted | 2026-11-08 |
 | [0031 A cell entering from the side has no first detection time](Decision-0031-A-cell-entering-from-the-side-has-no-first-detection-time) | Accepted | 2026-11-08 |
@@ -97,7 +101,7 @@ A biologist's analysis moves through these steps, and each page says how finishe
 | Concept | Status | Updated |
 |---|---|---|
 | [Default tracker](Concept-Default-tracker) | Exploring | 2026-11-03 |
-| [Event classes and status](Concept-Event-classes-and-status) | Accepted | 2026-11-08 |
+| [Event classes and status](Concept-Event-classes-and-status) | Accepted | 2026-11-09 |
 | [More than two populations](Concept-More-than-two-populations) | Exploring | 2026-11-02 |
 
 See also [Known limitations](Known-Limitations).

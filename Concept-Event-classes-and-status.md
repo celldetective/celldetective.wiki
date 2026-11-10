@@ -2,10 +2,10 @@
 |---|---|
 | Type | Concept |
 | Status | Accepted |
-| Updated | 2026-11-08 |
+| Updated | 2026-11-09 |
 | Verified at | `e5ce790` on `dev`, 2026-11-07 |
 
-This page brings together what was found when [Event detection](Feature-Event-detection) was checked against `dev` at `e5ce790`, and what the maintainer decided in an interview on 2026-11-07. The choices made are recorded in Decisions 0020 to 0033, accepted by the maintainer and implemented on `dev` since 2026-11-08 ([PR #43](https://github.com/celldetective/celldetective/pull/43), merge commit `ec03c21d`). "Rules in force" gives the current result; the Decision pages give the reasons. The two model-route items at the end are agreed for this round, but how to fix them is still open.
+This page brings together what was found when [Event detection](Feature-Event-detection) was checked against `dev` at `e5ce790`, and what the maintainer decided in an interview on 2026-11-07. The choices made are recorded in Decisions 0020 to 0033, accepted by the maintainer and implemented on `dev` since 2026-11-08 ([PR #43](https://github.com/celldetective/celldetective/pull/43), merge commit `ec03c21d`). "Rules in force" gives the current result; the Decision pages give the reasons. Of the two model-route items at the end, repeated events are settled ([Decision-0035](Decision-0035-Long-tracks-keep-the-earliest-event)) and so is padding ([Decision-0037](Decision-0037-Repeat-edge-values-in-training-and-inference)).
 
 ## Rules in force
 Checked on 2026-11-08 against `31240b3e`, whose code is identical to `dev` at the merge commit `ec03c21d`. Event times are frames of the movie, and each is the onset of its event. The tables do not record any delay before the movie started.
@@ -70,10 +70,24 @@ Repeat the first value before the track and the last value after it, in training
 ### Option C: a mask channel
 Pass a "cell present" channel. This changes the model input and needs retraining. It is the most correct option and the most expensive.
 
-**Recommendation:** first measure how well the shipped models do with each kind of padding, on cells that appear or disappear mid-movie. Then make inference match training (A) now, and record the padding in the model config so that B can come later without breaking old models.
+### Measurement (2026-11-08)
+The tracks of the annotated Zenodo sets all reach the last frame of their movie, so cells that disappear early were simulated: each track was cut at a random frame, after its annotated event and at least 5 frames before the end of the movie, and the frames after it were filled with zeros (as in training) or the last value (as inference does today). Models and sets: NucCond on `db-si-NucCondensation` (`area`), lysis_PI_area on `db-si-NucPI` (`dead_nuclei_channel_mean`, `area`). With the `circle_10` measurement instead, lysis_PI_area gives the same picture.
+
+| Model | Tracks | Class accuracy | Event recall | Median time error (frames) |
+|---|---|---|---|---|
+| NucCond, uncut | 3292 | 0.85 | 0.92 | 1.5 |
+| NucCond, cut, last value held | 3168 | 0.84 | 0.93 | 1.4 |
+| NucCond, cut, zeros | 3168 | 0.15 | 0.37 | 3.4 |
+| lysis_PI_area, uncut | 3529 | 0.98 | 0.96 | 0.4 |
+| lysis_PI_area, cut, last value held | 3443 | 0.98 | 0.97 | 0.5 |
+| lysis_PI_area, cut, zeros | 3443 | 0.97 | 0.89 | 1.2 |
+
+Limits of this measurement: the endings are simulated, the channels were taken by name, and these sets are probably what the models were trained on (not checked), so the numbers compare the paddings and are not a held-out accuracy.
+
+**Recommendation (changed after this measurement):** keep holding the last value at inference, with no code change, and do not apply option A. In training every track reaches the end of its movie, so zeros only appear past the movie, and a model reads an earlier drop to zero as a change of the cell. The maintainer chose option B on 2026-11-09 instead: repeat the edge values in training and inference ([Decision-0037](Decision-0037-Repeat-edge-values-in-training-and-inference)).
 
 ## Model route: repeated events (EVT-1)
-`predict_events_sliding_window` keeps the earliest event across windows, and each track gets one event. The maintainer wants each window's detections kept as well.
+`predict_events_sliding_window` keeps the earliest event across windows, and each track gets one event. Keeping each window's detections as well was considered.
 
 ### Option A: an extra column
 Keep `t_<event>` as the earliest event, and add a column such as `t_<event>_all` listing every distinct time detected. Detections from overlapping windows are merged when their times agree within a tolerance. Existing tables and plots don't change.
@@ -81,7 +95,7 @@ Keep `t_<event>` as the earliest event, and add a column such as `t_<event>_all`
 ### Option B: one row per event
 This changes the table schema ([Table schema](Feature-Table-schema)) and every reader. It is not recommended.
 
-**Recommendation:** A. Training still cuts tracks to the first window (`truncate_training_signals`), so a model has never learned "a second event after a first one". The extra times should be labelled as candidates, not as validated events.
+**Decided by the maintainer:** neither option. Only the earliest event is kept ([Decision-0035](Decision-0035-Long-tracks-keep-the-earliest-event)), since the windows partition a single time series to find a single, irreversible event.
 
 ## Consistency audit
 Decisions 0020 to 0029 were checked against each other and the branch on 2026-11-08. The maintainer settled each point:
@@ -97,8 +111,8 @@ Decisions 0020 to 0029 were checked against each other and the branch on 2026-11
 ## Open questions
 - Should survival log how many cells it leaves out per class? Answered: yes, done in [PR #43](https://github.com/celldetective/celldetective/pull/43).
 - A model trained at another frame rate (EVT-4): answered by the maintainer, a warning only for now ("later we could imagine standardizing timeseries to a target framerate like we do with pixel size on segmentation, but not now").
-- Padding: which option, after measuring. Maintainer, after that measurement.
-- Repeated events: the column name, and the tolerance for merging detections from overlapping windows. Maintainer.
+- Padding: decided, [Decision-0037](Decision-0037-Repeat-edge-values-in-training-and-inference).
+- Repeated events: answered by the maintainer, only the earliest event is kept ([Decision-0035](Decision-0035-Long-tracks-keep-the-earliest-event)).
 - Were the Zenodo annotations labelled by the narrow definition of class 2? Answered by the maintainer: no, class 2 holds both left-censored and noisy tracks. [Decision-0020](Decision-0020-Class-2-means-no-usable-event-time) was revised accordingly.
 
 ## Related

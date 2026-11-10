@@ -37,6 +37,10 @@
 
 **Decisions**
 
+- [0037 Repeat edge values in training and inference](Decision-0037-Repeat-edge-values-in-training-and-inference)
+- [0036 A pair model runs on chosen populations](Decision-0036-A-pair-model-runs-on-chosen-populations)
+- [0035 Long tracks keep the earliest event](Decision-0035-Long-tracks-keep-the-earliest-event)
+- [0034 Viewer time shifts resolve on save](Decision-0034-Viewer-time-shifts-resolve-on-save)
 - [0033 New event classes are not prefilled as events](Decision-0033-New-event-classes-are-not-prefilled-as-events)
 - [0032 Survival from the movie start leaves out side entries](Decision-0032-Survival-from-the-movie-start-leaves-out-side-entries)
 - [0031 A cell entering from the side has no first detection time](Decision-0031-A-cell-entering-from-the-side-has-no-first-detection-time)
