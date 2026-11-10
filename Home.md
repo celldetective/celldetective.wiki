@@ -59,7 +59,7 @@ A biologist's analysis moves through these steps, and each page says how finishe
 | Decision | Status | Date |
 |---|---|---|
 | [0037 Repeat edge values in training and inference](Decision-0037-Repeat-edge-values-in-training-and-inference) | Accepted | 2026-11-09 |
-| [0036 A pair model runs on chosen populations](Decision-0036-A-pair-model-runs-on-chosen-populations) | Proposed | 2026-11-09 |
+| [0036 A pair model runs on chosen populations](Decision-0036-A-pair-model-runs-on-chosen-populations) | Accepted | 2026-11-09 |
 | [0035 Long tracks keep the earliest event](Decision-0035-Long-tracks-keep-the-earliest-event) | Accepted | 2026-11-08 |
 | [0034 Viewer time shifts resolve on save](Decision-0034-Viewer-time-shifts-resolve-on-save) | Accepted | 2026-11-08 |
 | [0033 New event classes are not prefilled as events](Decision-0033-New-event-classes-are-not-prefilled-as-events) | Accepted | 2026-11-08 |

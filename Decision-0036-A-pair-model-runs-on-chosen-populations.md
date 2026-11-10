@@ -1,9 +1,9 @@
 | Field | Value |
 |---|---|
 | Type | Decision |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-11-09 |
-| Rationale source | Stated by maintainer (deployment on other populations); Reconstructed (default and keying) |
+| Rationale source | Stated by maintainer (deployment on other populations); default accepted by maintainer on 2026-11-10; Reconstructed (keying) |
 | Code | `celldetective/signals.py` (`analyze_pair_signals`, `analyze_pair_signals_at_position`, `_pairs_read_by_model`), `celldetective/gui/interactions_block.py` (`chosen_pair_population`) |
 
 ## Context
