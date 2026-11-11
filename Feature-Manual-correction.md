@@ -2,39 +2,55 @@
 |---|---|
 | Type | Feature |
 | Status | Partial |
-| Consistency | Not assessed |
-| Availability | Released: `napari/utils.py` and `frame_segmentation.py` are unchanged since `v1.6.5`. `threshold_segmentation.py` differs slightly on this branch. |
-| Verified at | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| Consistency | Minor drift |
+| Availability | Released in `v1.6.5`. Since that tag, only `threshold_segmentation.py` has changed (6 lines, `e935e059`). `utils.py`, `frame_segmentation.py` and `utils/mask_cleaning.py` are identical to `v1.6.5`. |
+| Verified at | `5a74d5b7` on `feat/contact-hazard-synthetic`, 2026-11-11 |
 | Code | `celldetective/napari/utils.py`, `celldetective/napari/frame_segmentation.py`, `celldetective/napari/threshold_segmentation.py` |
 
 ## Summary
-napari viewers to correct masks and tracks and to prepare training annotations, with side panels that segment the displayed frame by model or threshold.
+Three napari viewers for correcting results by hand. The segmentation viewer edits masks, saves them over the position's labels, and exports a frame or a crop as a training annotation. The track viewer reassigns track identities by double-click and rewrites the trajectory table. The annotation corrector (*Plugins > Correct a segmentation annotation*) edits an exported annotation in place. The segmentation viewer and the annotation corrector carry a side panel that segments the frame on screen with a model or a threshold configuration. User docs: [Correct a track](https://celldetective.readthedocs.io/en/latest/how-to-guides/basics/correct-a-track.html), [Annotate for segmentation](https://celldetective.readthedocs.io/en/latest/how-to-guides/basics/annotate-for-segmentation.html), and the *Mask visualization and correction* section of `segment.rst`.
 
-**This page is an outline** from function names, tests and docstrings. The viewers were not opened, and the code was only partly read, so most ratings stay `Not assessed`.
+How this was checked: all of `napari/utils.py` was read, along with the write paths of the two panels (`_on_succeeded`, `_on_frame_done`, `combine_labels`, `merge_labels`), the helpers they call (`auto_correct_masks`, `relabel_segmentation` in `utils/mask_cleaning.py`) and the GUI launchers (`process_block.py` `NapariLoaderThread` and the `_launch_*_async` methods, `InitWindow.correct_seg_annotation`). Two behaviours were confirmed by running the helpers on small synthetic arrays outside the repo. The napari rectangle layout was checked on napari 0.5.6 with a headless `ViewerModel`. No viewer was opened by hand, and the test suite was not run locally.
 
 ## Completeness
 | Dimension | Rating | Evidence |
 |---|---|---|
-| Core behaviour | Not assessed | `control_segmentation_napari`, `control_tracks`, `correct_annotation` and `launch_segmentation_viewer` located. Branches not followed. |
-| Library API | Partial | Functions are importable but drive a napari session. Missing: only helpers such as `merge_labels` and `combine_labels` work without a viewer. |
-| GUI | Not assessed | Reached from the process panel through `NapariLoaderThread`. Not driven. |
-| Validation | N/A | Edits are made by the user, and no estimate is produced. |
-| Tests | Done | `test_frame_segmentation_panel.py` (37), `test_threshold_segmentation_panel.py` (38), `test_annotation_frame_segmentation.py` (11), `test_layer_controls_access.py` (4). CI run 37377429896 at `a8c6139` succeeded. Not run locally. |
-| User docs | Not assessed | `annotate-for-segmentation.rst` and `correct-a-track.rst` exist. Claims not checked. |
-| Changelog | Not assessed | Not traced. |
+| Core behaviour | Partial | All three viewers have working paths for loading, editing and saving. Two bugs were confirmed. (1) `relabel_segmentation` draws the first untracked mask with the highest existing track ID, so the track viewer shows it as part of that track, and a double-click on it moves that track's later masks to another track. Confirmed: a mask with no row in a table holding tracks 0 and 5 was drawn as 5. (2) `export_annotation` slices the crop with the raw rectangle corners, so a rectangle that crosses the top or left edge of the frame gets negative indices. NumPy wraps them, so the crop comes out empty or wrong and is then zero-padded to 256 px. napari 0.5.6 keeps negative corner coordinates (checked). |
+| Library API | Partial | `control_segmentation_napari`, `control_tracks` and `correct_annotation` can be imported, but each one opens a napari session. Only `merge_labels`, `combine_labels`, `threshold_frame`, `auto_correct_masks` and `relabel_segmentation` can be used without a viewer. |
+| GUI | Partial | Reached from the eye buttons of SEGMENT and TRACK (`process_block.py`, loading off the GUI thread behind a cancellable progress dialog, with loading errors shown in a message box) and from *Plugins > Correct a segmentation annotation*. Missing: there is no warning when a viewer closes with unsaved edits. An error inside `correct_annotation` (for example a missing image) is raised from the menu slot rather than shown, because `InitWindow.correct_seg_annotation` has `try/finally` but no `except`. |
+| Validation | N/A | The edits are made by the user, and the feature produces no estimate. The automatic fixes are mechanical and are covered under Tests. |
+| Tests | Partial | The panels are well covered: `test_frame_segmentation_panel.py` (37), `test_threshold_segmentation_panel.py` (38), `test_annotation_frame_segmentation.py` (11), `test_layer_controls_access.py` (4). Missing: no test reaches track propagation (`on_second_click_of_double_click`), the track export, `export_labels`, `export_annotation`, `_drop_fully_maskless_tracks`, `auto_correct_masks` or `relabel_segmentation`. Both bugs above sit in those untested paths. Not run locally. CI run 39114832778 at `59bc7c5f`: the failures were all in `test_data_cleaning_collapse.py` (56) and `test_hazard.py` (1), and none in these files. |
+| User docs | Partial | Checked: the default auto-fix values (split on, small objects on, fill off, 9 px²) and the *Shapes* layer workflow in `annotate-for-segmentation.rst` match the code. `correct-a-track.rst` matches the propagation and export steps. Missing: no page says that saving labels makes the existing tables stale ([COR-2](#known-limitations)), that a corrected track keeps its old event columns (COR-4), or what a double-click does with label 0 or on the same track (COR-6). |
+| Changelog | Done | Checked against the code: ghost tracks are dropped when the viewer opens and on export (`_drop_fully_maskless_tracks`), labels too large for the layer type are refused (`_fit_to_layer_dtype`), and segmenting a frame can be undone (`record_undo`). Not checked: the claim that `class_id` is never interpolated. |
 
 ## Consistency
 | Aspect | Compared with | Rating | Evidence |
 |---|---|---|---|
-| Sibling comparison | Stack viewers | Not assessed | Not compared. |
+| Undo | The panels in the same viewer | Minor drift | Model and threshold runs push one undo step (`record_undo`). Track propagation writes into the layer and the table directly and records nothing, so `Ctrl+Z` cannot undo it. |
+| Regions of interest | Threshold panel and annotation export | Minor drift | The threshold panel accepts any closed shape in any shapes layer and reuses regions from earlier frames (`shapes_region`). The annotation export reads only 4-vertex shapes on the current frame in the layer named exactly `Shapes`, and ignores the panel's own `ROIs` layer. |
+| Unsaved changes | Event and phenotype annotators | Consistent | Neither family asks before discarding edits. A search for an unsaved-changes prompt in `gui/` and `napari/` finds none. |
+| Errors and logging | The rest of the GUI | Minor drift | Loading errors go to a message box, and the panels report in a status label. A failure inside the save or export buttons goes to the log (`auto_correct_masks failed`) or is raised through napari's magicgui. |
 
 ## Known limitations
 | ID | Limitation | Impact | Workaround | Evidence | Target |
 |---|---|---|---|---|---|
-| COR-1 | Tied to `napari<0.6.0`. | A napari upgrade may need porting work. | Keep the pin. | `requirements.txt`; `_layer_controls` in `napari/utils.py` | None |
+| COR-1 | Tied to `napari<0.6.0`. The layer controls and the undo step both go through private napari API. | A napari upgrade may need porting work. On a napari that has moved `_save_history`, a segmentation run from the panel silently gets no undo step. | Keep the pin. | `requirements.txt`; `_layer_controls` in `napari/utils.py`; `record_undo` in `frame_segmentation.py` | None |
+| COR-2 | *Save the modified labels* rewrites every frame of the position, not only the edited ones, and renumbers each frame from 1. The renumbering also changes the ID of an unedited cell that is concave or lies diagonally, because *Split merged labels* gives it a new label. The trajectory and measurement tables find masks by `class_id`, and nothing warns that they no longer match. | After a save, the track viewer can paint the wrong track on a mask, and measurements and contacts refer to other cells, with no error. Erasing one cell shifts the IDs of every later cell in that frame. | Correct the segmentation before tracking. After any save, re-run tracking and everything downstream. | `export_labels` in `launch_segmentation_viewer`; `auto_correct_masks` (lookup-table renumbering, anomaly relabel). Confirmed: an unedited diagonal cell went from 2 to 3, and erasing cell 1 moved cell 3 to 1. | None |
+| COR-3 | Masks cannot be edited in the track viewer: paint, erase, fill and polygon are locked. | A segmentation error found while checking tracks must be fixed in the segmentation viewer, and the re-tracking it then needs (COR-2) overwrites any track corrections already exported. | Finish segmentation corrections before correcting tracks. | `lock_controls(viewer.layers["segmentation"], label_widget_list)` in `launch_napari_viewer` | None |
+| COR-4 | A track correction changes `TRACK_ID` only. On export, velocity and `class_firstdetection`/`t_firstdetection` are recomputed. Event columns (`class_*`, `t_*`, `status_*`), neighborhood columns and pair tables keep the identities they were computed with. | A track built from two cells carries the event time of one cell on some rows and the other's on others. Survival and contact analyses then mix the two cells. | Re-run event detection and neighborhoods after correcting tracks. | `export_modifications`: only `velocity_per_track`, `write_first_detection_class` and `clean_trajectories` are applied. | None |
+| COR-5 | A cell added to a track by double-click gets only a position, a frame, `class_id` and `TRACK_ID`. | Its measurement columns are empty (NaN) until measurements are run again. | Re-run the measurements. | `new_cell` in `on_second_click_of_double_click` | None |
+| COR-6 | A double-click acts from the clicked frame to the end of the movie, and cannot be undone. The selected track's later detections become a new track, so fixing a swap between two cells takes two double-clicks. With label 0 selected, the clicked cell is removed from the table from that frame on. With the same track selected and clicked, the track is split. Neither case is documented. | A misclick changes identities in every later frame, and the only way back is to close the viewer without exporting. | Export often, and keep a copy of the trajectory table before a correction session. | `on_second_click_of_double_click`: `data[int(frame):]`, `relabel = max + 1`, `df.loc[df.TRACK_ID == 0]` dropped | None |
+| COR-7 | Closing a viewer discards unsaved edits without asking. The viewers open without blocking the main window, so the same position can be open twice, or reprocessed while open. The last save wins. | Corrections can be lost, or overwritten by another viewer or a pipeline run. | Save before closing, and keep one viewer per position. | `viewer.show(block=False)` from `process_block.py`; no close handler in `napari/utils.py` | None |
+| COR-8 | The annotation export crops only to rectangles drawn on the current frame in a layer named `Shapes`. Ellipses, polygons, rotated rectangles, other shapes layers and the threshold panel's `ROIs` layer are ignored or misread, and the whole field is exported instead. | The training set gets full frames where crops were meant, or wrong crops from rotated rectangles, with only a log line to say so. | Use napari's *New shapes layer* and plain rectangles, drawn on the frame being exported. | `export_annotation`: `"Shapes" in viewer.layers`, `len(squares[i]) == 4`, corners read from vertices 0, 1 and 2 | None |
+| COR-9 | In add mode (*Replace* unticked), the panels only fill background, so a new object that overlaps an existing mask is cut down to the part that does not overlap. A threshold region takes or leaves an object by its centroid. | Leftover fragments can enter the saved labels (above the 9 px² minimum), and a curved cell can be dropped from a region it mostly lies in. | Use *Replace*, or erase before re-segmenting. | `merge_labels`; `_labels_in_region` | None |
 
 ## Remaining work
-1. Complete this assessment by reading the export paths and using a viewer on the demo.
+1. Fix `relabel_segmentation` so an untracked mask never takes an existing track ID: the counter starts at `max_track_id + 0` (bug, Core behaviour).
+2. Clip annotation rectangles to the frame before cropping (bug, Core behaviour).
+3. Warn on *Save the modified labels* when the position already has a trajectory table, or keep label IDs stable when nothing was edited (COR-2).
+4. Add tests for track propagation and export, `export_labels`, `export_annotation`, `auto_correct_masks` and `relabel_segmentation`.
+5. Document COR-2, COR-4 and COR-6 in `correct-a-track.rst` and `segment.rst` (for `documentation-writer`).
+6. Show `correct_annotation` errors in a message box, and ask before closing a viewer with unsaved edits.
 
 ## Related
-[Segmentation](Feature-Segmentation), [Tracking](Feature-Tracking), [Model training](Feature-Model-training)
+[Segmentation](Feature-Segmentation), [Tracking](Feature-Tracking), [Model training](Feature-Model-training), [Annotators and viewers](Feature-Annotators-and-viewers), [Event detection](Feature-Event-detection)
