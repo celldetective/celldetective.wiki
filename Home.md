@@ -38,7 +38,7 @@ A biologist's analysis moves through these steps, and each page says how finishe
 | [GUI foundations](Feature-GUI-foundations) | Partial | Minor drift | Released. Since `v1.6.5`, `control_panel_block.py` and `components.py` changed on this branch, and `figure_canvas.py` and `gui_utils.py` have uncommitted changes. | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Hazard model](Feature-Hazard-model) | Partial | Divergent | Branch `feat/contact-hazard-synthetic` only: not on `main` or `dev`, in no tag. Lag scan, delay range and event rates are uncommitted | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-02 |
 | [Image filters and normalization](Feature-Image-filters-and-normalization) | Partial | Minor drift | `filters.py` and `normalization.py` are released and unchanged since `v1.6.5`. `contrast.py` is new since `v1.6.5`, on `dev` and this branch (`42c45bd3`). | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
-| [Image loading](Feature-Image-loading) | Partial | Divergent | Released. `utils/image_loaders.py` is unchanged on `dev` since `v1.6.5`, with 16 changed lines on this branch from `e935e059`. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
+| [Image loading](Feature-Image-loading) | Partial | Consistent | Fixed on [PR #45](https://github.com/celldetective/celldetective/pull/45) (`fix: image loading limitations IMG-1 to IMG-10`, draft into `dev`, branch `test/image-loading-limitations` at `31adf5cf`), not merged. `dev` and the released `v1.6.5` still have the old behaviour, with IMG-1 to IMG-9 open. | `31adf5cf` on `fix/image-loading-limitations` (pushed as `test/image-loading-limitations`), 2026-11-11 |
 | [Manual correction](Feature-Manual-correction) | Partial | Not assessed | Released: `napari/utils.py` and `frame_segmentation.py` are unchanged since `v1.6.5`. `threshold_segmentation.py` differs slightly on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Measurements](Feature-Measurements) | Partial | Minor drift | Released: `measure.py`, `extra_properties.py` and `measure_cells.py` are unchanged since `v1.6.5`. `_settings_measurements.py` differs on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Model training](Feature-Model-training) | Partial | Not assessed | Released: training processes, settings windows and `downloaders.py` are unchanged since `v1.6.5`, on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
@@ -58,6 +58,10 @@ A biologist's analysis moves through these steps, and each page says how finishe
 
 | Decision | Status | Date |
 |---|---|---|
+| [0041 Missing planes are zeros with a warning](Decision-0041-Missing-planes-are-zeros-with-a-warning) | Proposed | 2026-11-11 |
+| [0040 The experiment decides channels or frames](Decision-0040-The-experiment-decides-channels-or-frames) | Accepted | 2026-11-10 |
+| [0039 Z with time is projected](Decision-0039-Z-with-time-is-projected) | Proposed | 2026-11-11 |
+| [0038 One page plan for every reader](Decision-0038-One-page-plan-for-every-reader) | Proposed | 2026-11-11 |
 | [0037 Repeat edge values in training and inference](Decision-0037-Repeat-edge-values-in-training-and-inference) | Accepted | 2026-11-09 |
 | [0036 A pair model runs on chosen populations](Decision-0036-A-pair-model-runs-on-chosen-populations) | Accepted | 2026-11-09 |
 | [0035 Long tracks keep the earliest event](Decision-0035-Long-tracks-keep-the-earliest-event) | Accepted | 2026-11-08 |

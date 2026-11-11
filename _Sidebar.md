@@ -37,6 +37,10 @@
 
 **Decisions**
 
+- [0041 Missing planes are zeros with a warning](Decision-0041-Missing-planes-are-zeros-with-a-warning)
+- [0040 The experiment decides channels or frames](Decision-0040-The-experiment-decides-channels-or-frames)
+- [0039 Z with time is projected](Decision-0039-Z-with-time-is-projected)
+- [0038 One page plan for every reader](Decision-0038-One-page-plan-for-every-reader)
 - [0037 Repeat edge values in training and inference](Decision-0037-Repeat-edge-values-in-training-and-inference)
 - [0036 A pair model runs on chosen populations](Decision-0036-A-pair-model-runs-on-chosen-populations)
 - [0035 Long tracks keep the earliest event](Decision-0035-Long-tracks-keep-the-earliest-event)
