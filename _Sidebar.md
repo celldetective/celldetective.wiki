@@ -37,6 +37,7 @@
 
 **Decisions**
 
+- [0042 One position viewer at a time](Decision-0042-One-position-viewer-at-a-time)
 - [0041 Missing planes are zeros with a warning](Decision-0041-Missing-planes-are-zeros-with-a-warning)
 - [0040 The experiment decides channels or frames](Decision-0040-The-experiment-decides-channels-or-frames)
 - [0039 Z with time is projected](Decision-0039-Z-with-time-is-projected)
