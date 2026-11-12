@@ -16,7 +16,7 @@ A spreadsheet window over single-cell tables: compute new columns, query, collap
 | Core behaviour | Partial | `compute_pvalue`, `compute_effect_size` and `save_as_csv_inplace_per_pos` read in full. Missing: the other actions and plot branches were only outlined, not followed. |
 | Library API | Partial | `test_2samp_generic` is importable. Missing: track collapsing and plotting live in the window, and were not found as library functions. |
 | GUI | Done | `test_tableui.py` (25), `test_table_ops.py` (17), `test_tableui_advanced_plots.py`, `test_pivot_export.py`, `test_pivot_resize.py`. |
-| Validation | Partial | Colouring thresholds are tested. Missing on this branch: results of `test_2samp_generic` compared with known values. PR [#48](https://github.com/celldetective/celldetective/pull/48), not merged, adds `tests/test_stats.py`, checking it against `scipy.stats.ks_2samp` and the `cliffs_delta` package. |
+| Validation | Partial | Colouring thresholds are tested. Missing on this branch: results of `test_2samp_generic` compared with known values. PR [#48](https://github.com/celldetective/celldetective/pull/48), not merged, adds `tests/test_stats.py`, checking it against `scipy.stats.ks_2samp` and the `cliffs_delta` package. The PR drops that package from `requirements.txt`, so the Cliff's delta check runs only where it is installed (`importorskip`); the fixed-value Cliff's delta tests run everywhere. |
 | Tests | Done | Those files. CI run 37377429896 at `a8c6139` succeeded. Not run locally. |
 | User docs | Partial | `table_exploration.rst` covers the plots. Whether it explains the one-sided KS test and what a row represents was not checked. |
 | Changelog | Not assessed | Not traced. |
