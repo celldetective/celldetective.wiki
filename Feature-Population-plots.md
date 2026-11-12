@@ -41,7 +41,6 @@ Population-level views in the Analyze tab: Kaplan-Meier survival between two eve
 2. Merge the removal of `plot_measurements.py` (PR [#47](https://github.com/celldetective/celldetective/pull/47)).
 3. Check mean signals on the simulator.
 4. Merge the tests between curves (PR [#48](https://github.com/celldetective/celldetective/pull/48), [Decision 0043](Decision-0043-Curves-are-tested-on-pooled-cells)), then re-assess PLT-1.
-5. Decide whether to drop `cliffs_delta` from `requirements.txt`: PR #48 no longer imports the package.
 
 ## Related
 [Contact survival](Feature-Contact-survival), [Hazard model](Feature-Hazard-model), [Event detection](Feature-Event-detection), [Table explorer](Feature-Table-explorer)

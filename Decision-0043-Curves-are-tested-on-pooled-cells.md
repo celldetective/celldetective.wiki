@@ -4,7 +4,7 @@
 | Status | Accepted |
 | Date | 2026-11-12 |
 | Rationale source | Mixed |
-| Code | `celldetective/comparisons.py` (`pairwise_logrank`, `window_responses`), `celldetective/gui/comparison_ui.py`, `celldetective/gui/tableUI.py` (`two_sample_test_table`), `celldetective/utils/stats.py` (`test_2samp_generic`, `cliffs_delta`), `celldetective/gui/generic_signal_plot.py` (`signal_band`, `SignalPlotWidget`) |
+| Code | `celldetective/comparisons.py` (`pairwise_logrank`, `signal_responses`, `compare_responses`), `celldetective/gui/comparison_ui.py`, `celldetective/gui/tableUI.py` (`two_sample_test_table`), `celldetective/utils/stats.py` (`test_2samp_generic`, `cliffs_delta`), `celldetective/gui/generic_signal_plot.py` (`signal_band`, `SignalPlotWidget`) |
 
 ## Context
 The survival and synchronised-signal windows had no test between curves ([PLT-1](Feature-Population-plots)).
@@ -50,11 +50,12 @@ exactly, which is what the window can answer. The slowness came from lifelines'
 Each result window states that it compares wells and that a condition needs repeated experiments. With many
 cells, small differences between wells will come out significant. For signals Cliff's delta gives their size;
 for survival only the curves do.
-The signal tests reuse the one-sided KS convention of the table explorer.
+The signal tests reuse the one-sided KS convention of the table explorer. Both comparisons are computed in
+`celldetective.comparisons`, without Qt, so they can be run from Python; the windows only display them.
 
 Sharing the explorer's tests changed them for the explorer too: `test_2samp_generic` computes Cliff's delta once
 per pair with its own vectorised `cliffs_delta` (about 4 times faster; the `cliffs_delta` package is no longer
-imported but is still listed in `requirements.txt`), labels a single grouping column by its value rather than a
+a dependency), labels a single grouping column by its value rather than a
 one-element tuple, and orders groups as their values sort. The controls only the signal window uses (class of
 cells, band, single-cell lines, scaling) moved to `SignalPlotWidget`, rather than being built in the shared base
 and hidden in the survival window.
