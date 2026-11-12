@@ -39,7 +39,7 @@ A biologist's analysis moves through these steps, and each page says how finishe
 | [Hazard model](Feature-Hazard-model) | Partial | Divergent | Branch `feat/contact-hazard-synthetic` only: not on `main` or `dev`, in no tag. Lag scan, delay range and event rates are uncommitted | `59bc7c5+dirty` on `feat/contact-hazard-synthetic`, 2026-11-02 |
 | [Image filters and normalization](Feature-Image-filters-and-normalization) | Partial | Minor drift | `filters.py` and `normalization.py` are released and unchanged since `v1.6.5`. `contrast.py` is new since `v1.6.5`, on `dev` and this branch (`42c45bd3`). | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Image loading](Feature-Image-loading) | Partial | Consistent | Fixed on [PR #45](https://github.com/celldetective/celldetective/pull/45) (`fix: image loading limitations IMG-1 to IMG-10`, draft into `dev`, branch `test/image-loading-limitations` at `31adf5cf`), not merged. `dev` and the released `v1.6.5` still have the old behaviour, with IMG-1 to IMG-9 open. | `31adf5cf` on `fix/image-loading-limitations` (pushed as `test/image-loading-limitations`), 2026-11-11 |
-| [Manual correction](Feature-Manual-correction) | Partial | Consistent | Released in `v1.6.5`. The fixes below are on branch `fix/manual-correction` only (`f30ed8e1`, `33853076`, `73553f53`, `fef0c51c`, `0735cef0`, `2fde8195`, `063a6c39`; PR #46 into `dev`), not yet on `dev` or `main`. On `v1.6.5` the two bugs in Core behaviour are still present. | `063a6c39` on `fix/manual-correction`, 2026-11-12 |
+| [Manual correction](Feature-Manual-correction) | Partial | Consistent | Released in `v1.6.5`. The fixes below are on `dev` since PR #46 (squash-merged as `14cececc`, 2026-11-12; branch commits `f30ed8e1` to `063a6c39`), not yet on `main` or in a release. On `v1.6.5` the two bugs in Core behaviour are still present. | `14cececc` on `dev`, 2026-11-12 |
 | [Measurements](Feature-Measurements) | Partial | Minor drift | Released: `measure.py`, `extra_properties.py` and `measure_cells.py` are unchanged since `v1.6.5`. `_settings_measurements.py` differs on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Model training](Feature-Model-training) | Partial | Not assessed | Released: training processes, settings windows and `downloaders.py` are unchanged since `v1.6.5`, on `dev` and on this branch. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | [Neighborhood unification](Feature-Neighborhood-unification) | Partial | Minor drift | Branch `feat/contact-hazard-synthetic` only (`f2ab728`, `59bc7c5`). Conflicts with `dev`, which patched the old copies. | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-02 |
@@ -58,6 +58,7 @@ A biologist's analysis moves through these steps, and each page says how finishe
 
 | Decision | Status | Date |
 |---|---|---|
+| [0043 Curves are tested on pooled cells](Decision-0043-Curves-are-tested-on-pooled-cells) | Accepted | 2026-11-12 |
 | [0042 One position viewer at a time](Decision-0042-One-position-viewer-at-a-time) | Accepted | 2026-11-12 |
 | [0041 Missing planes are zeros with a warning](Decision-0041-Missing-planes-are-zeros-with-a-warning) | Proposed | 2026-11-11 |
 | [0040 The experiment decides channels or frames](Decision-0040-The-experiment-decides-channels-or-frames) | Accepted | 2026-11-10 |
@@ -105,8 +106,10 @@ A biologist's analysis moves through these steps, and each page says how finishe
 
 | Concept | Status | Updated |
 |---|---|---|
+| [Comparing curves](Concept-Comparing-curves) | Accepted | 2026-11-12 |
 | [Default tracker](Concept-Default-tracker) | Exploring | 2026-11-03 |
 | [Event classes and status](Concept-Event-classes-and-status) | Accepted | 2026-11-09 |
+| [Meta analysis across experiments](Concept-Meta-analysis-across-experiments) | Exploring | 2026-11-12 |
 | [More than two populations](Concept-More-than-two-populations) | Exploring | 2026-11-02 |
 
 See also [Known limitations](Known-Limitations).

@@ -37,6 +37,7 @@
 
 **Decisions**
 
+- [0043 Curves are tested on pooled cells](Decision-0043-Curves-are-tested-on-pooled-cells)
 - [0042 One position viewer at a time](Decision-0042-One-position-viewer-at-a-time)
 - [0041 Missing planes are zeros with a warning](Decision-0041-Missing-planes-are-zeros-with-a-warning)
 - [0040 The experiment decides channels or frames](Decision-0040-The-experiment-decides-channels-or-frames)
@@ -82,7 +83,9 @@
 
 **Concepts**
 
+- [Comparing curves](Concept-Comparing-curves)
 - [Default tracker](Concept-Default-tracker)
 - [Event classes and status](Concept-Event-classes-and-status)
+- [Meta analysis across experiments](Concept-Meta-analysis-across-experiments)
 - [More than two populations](Concept-More-than-two-populations)
 <!-- wiki:generated:end -->

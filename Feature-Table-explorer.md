@@ -16,7 +16,7 @@ A spreadsheet window over single-cell tables: compute new columns, query, collap
 | Core behaviour | Partial | `compute_pvalue`, `compute_effect_size` and `save_as_csv_inplace_per_pos` read in full. Missing: the other actions and plot branches were only outlined, not followed. |
 | Library API | Partial | `test_2samp_generic` is importable. Missing: track collapsing and plotting live in the window, and were not found as library functions. |
 | GUI | Done | `test_tableui.py` (25), `test_table_ops.py` (17), `test_tableui_advanced_plots.py`, `test_pivot_export.py`, `test_pivot_resize.py`. |
-| Validation | Partial | Colouring thresholds are tested. Missing: results of `test_2samp_generic` were not seen compared with known values. |
+| Validation | Partial | Colouring thresholds are tested. Missing on this branch: results of `test_2samp_generic` compared with known values. PR [#48](https://github.com/celldetective/celldetective/pull/48), not merged, adds `tests/test_stats.py`, checking it against `scipy.stats.ks_2samp` and the `cliffs_delta` package. |
 | Tests | Done | Those files. CI run 37377429896 at `a8c6139` succeeded. Not run locally. |
 | User docs | Partial | `table_exploration.rst` covers the plots. Whether it explains the one-sided KS test and what a row represents was not checked. |
 | Changelog | Not assessed | Not traced. |
@@ -36,7 +36,7 @@ A spreadsheet window over single-cell tables: compute new columns, query, collap
 ## Remaining work
 1. State in the window what a row is, and warn when a test runs on per-frame rows.
 2. Offer a comparison at the well level.
-3. Add known-value tests for `test_2samp_generic`.
+3. Add known-value tests for `test_2samp_generic`: written in PR [#48](https://github.com/celldetective/celldetective/pull/48) with the shared tests of [Decision 0043](Decision-0043-Curves-are-tested-on-pooled-cells), not merged.
 
 ## Related
 [Table schema](Feature-Table-schema), [Test suite and CI](Feature-Test-suite-and-CI), [Measurements](Feature-Measurements), [Population plots](Feature-Population-plots), [Hazard model](Feature-Hazard-model)
