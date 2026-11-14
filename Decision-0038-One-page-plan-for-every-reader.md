@@ -35,5 +35,5 @@ Reconstructed: one description of the file removes the possibility that readers 
 ## Consequences
 - The loops, napari, the Qt viewers and the frame count agree by construction. `TestReadersAgreeAfterFixes` checks the eager path against the others.
 - Each `load_frames` call checks the file's modification time and size, so that a replaced file gets a new plan.
-- A file tifffile cannot describe has no frame count (IMG-12 on [Image loading](Feature-Image-loading)).
+- A file tifffile cannot describe has no frame count (IMG-12 on [Image loading](Feature-Image-loading)). Resolved later without changing this decision: such a file has no plan, and both its frame count and its images fall back to its pages in order.
 - The plan cache is capped at 64 files.

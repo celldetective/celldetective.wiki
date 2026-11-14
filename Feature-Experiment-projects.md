@@ -32,7 +32,7 @@ An experiment is a folder that mimics a plate: wells `W1`, `W2`, and so on, each
 |---|---|---|---|---|---|
 | EXP-1 | Every well gets the same number of positions when a project is created. | A plate with uneven sampling starts with empty folders. | Delete or add folders on disk, following the naming rule. | `create_subfolders` | None |
 | EXP-2 | Well and position discovery depends on names: a position of `W3` must start with `3`. | A folder renamed by hand disappears from the software, without an error. | Keep the generated names. | `get_positions_in_well` | None |
-| EXP-3 | No Z-stack support. A movie with both slices and time points cannot be represented. | Z can only stand in for time, slice by slice. | Project or split before import. | `reference/file-formats.rst`; see [IMG-2](Feature-Image-loading) | None |
+| EXP-3 | No Z-stack support: an experiment has no Z axis. Slices without time are read as frames, and a movie with slices and time as one maximum intensity projection per time point. | Segmentation and measurements never see the slices of a time-lapse. | Split the slices into positions, or project another way, before import. | `_to_tzc`, `_reshape_series_to_tyxc`, [Decision-0039](Decision-0039-Z-with-time-is-projected); `reference/file-formats.rst` since `b7f7262b` | None |
 | EXP-4 | Suspected: a read-only install folder breaks the recent list. | Opening a project could fail on a shared or managed installation. | Install in a user-writable environment. | `open_directory` writes `recent.txt`, and no guard was seen around it. Not run. | None |
 
 ## Remaining work

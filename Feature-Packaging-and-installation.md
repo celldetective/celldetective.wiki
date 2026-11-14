@@ -33,7 +33,7 @@ Celldetective installs from PyPI, with an optional `[all]` extra for StarDist, C
 |---|---|---|---|---|---|
 | PKG-1 | Tested on Python 3.9 to 3.11 only, while pip accepts newer versions. | Suspected: `[all]` cannot resolve on 3.12 because of `tensorflow~=2.15.0`. Not attempted. | Use the documented versions. | `setup.py`, matrix in `test.yml` | None |
 | PKG-2 | macOS is not tested. | Behaviour there is unknown. | None. | `test.yml` | None |
-| PKG-3 | The base install has no deep learning backend. | Model segmentation and event models are unavailable, and several threshold pipelines cannot merge ([SEG-1](Feature-Segmentation)). | Install `[all]`. | `setup.py`, `requirements.txt` | None |
+| PKG-3 | The base install has no deep learning backend. | Model segmentation and event models are unavailable. Threshold pipelines merge without it since [SEG-1](Feature-Segmentation) was fixed. | Install `[all]`. | `setup.py`, `requirements.txt` | None |
 
 ## Remaining work
 1. Fix the message naming a missing extra, or add that extra.
