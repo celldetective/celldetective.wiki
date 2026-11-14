@@ -31,7 +31,13 @@ The event, interaction and phenotype annotators share one layer for movie contro
 | ID | Limitation | Impact | Workaround | Evidence | Target |
 |---|---|---|---|---|---|
 | ANN-1 | Tables classified earlier keep the old status of class 2 cells until events are detected or annotated again. | An experiment can mix old and new status values for class 2 cells across positions. | Detect or annotate events again. | `dev` `CHANGELOG.md` | None |
-| ANN-2 | The phenotype annotator is not shown for a position without trajectories. | No phenotype annotation on such a position. | Track first. | `dev` `CHANGELOG.md` | None |
+
+## Resolved limitations
+ANN-2 was withdrawn on 2026-11-14: it misread a CHANGELOG line. The phenotype annotator needs the population table (`trajectories_<population>.csv`), which measurement writes without tracking, and handles tables with `ID` only (`MeasureAnnotator.locate_tracks`, `update_frame_logic`; `control_panel.py` enables its button on the same file). Checked by reading.
+
+| ID | Guarded by | Resolved by |
+|---|---|---|
+| ANN-2 | Nothing | Withdrawn, not a limitation |
 
 ## Remaining work
 1. Keep the `dev` version when merging into the feature branch, since the branch copy lacks "simplify annotators and viewers after review".

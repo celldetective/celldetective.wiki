@@ -4,7 +4,6 @@ Collected from the feature pages; change a limitation there.
 | ID | Feature | Limitation | Impact | Workaround | Target |
 |---|---|---|---|---|---|
 | ANN-1 | [Annotators and viewers](Feature-Annotators-and-viewers) | Tables classified earlier keep the old status of class 2 cells until events are detected or annotated again. | An experiment can mix old and new status values for class 2 cells across positions. | Detect or annotate events again. | None |
-| ANN-2 | [Annotators and viewers](Feature-Annotators-and-viewers) | The phenotype annotator is not shown for a position without trajectories. | No phenotype annotation on such a position. | Track first. | None |
 | ATT-1 | [Attraction tests](Feature-Attraction-tests) | Contact is the distance between cell centres, and it must be set by the user. | Set below the true docking range, blind effectors look attracted. | Use the sum of the two radii, which the window proposes from median areas. | None |
 | ATT-2 | [Attraction tests](Feature-Attraction-tests) | G(r), g(r) and the population distance count effectors already sitting on targets. | Long retention raises them as attraction does, so they alone cannot show attraction. | Read them with `arrival_test`, which scores free steps only. | None |
 | ATT-3 | [Attraction tests](Feature-Attraction-tests) | Positions, not cells, are the independent replicates. | A condition imaged in a single position gives no replicate to compare between conditions. | Select several positions per condition. | None |
