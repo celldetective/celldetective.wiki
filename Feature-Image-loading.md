@@ -3,8 +3,8 @@
 | Type | Feature |
 | Status | Partial |
 | Consistency | Minor drift |
-| Availability | On `dev` since `570a7b37` ([PR #45](https://github.com/celldetective/celldetective/pull/45)), not released; `v1.6.5` has the old reader. IMG-12 and IMG-16 are fixed in local `dev` commit `6991ff83`, not pushed. |
-| Verified at | `88f6e2dc` on `dev` (local), 2026-11-14 |
+| Availability | On `dev` since `570a7b37` ([PR #45](https://github.com/celldetective/celldetective/pull/45)), not released; `v1.6.5` has the old reader. IMG-12 and IMG-16 are fixed on `dev` since `6991ff83`. |
+| Verified at | `88f6e2dc` on `dev`, 2026-11-14 |
 | Code | `celldetective/utils/image_loaders.py`, `celldetective/utils/experiment.py` |
 
 ## Summary

@@ -3,7 +3,7 @@
 | Type | Feature |
 | Status | Partial |
 | Consistency | Minor drift |
-| Availability | Released in `v1.6.5`. The threshold merge was rewritten in local `dev` commit `d7b53522`, not pushed. |
+| Availability | Released in `v1.6.5`. The threshold merge was rewritten on `dev` in `d7b53522`, not released. |
 | Verified at | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | Code | `celldetective/segmentation.py`, `celldetective/processes/segment_cells.py`, `celldetective/gui/seg_model_loader.py`, `celldetective/gui/thresholds_gui.py`, `celldetective/utils/stardist_utils/__init__.py`, `celldetective/utils/cellpose_utils/__init__.py` |
 
