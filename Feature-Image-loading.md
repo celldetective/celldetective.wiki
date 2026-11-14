@@ -3,8 +3,8 @@
 | Type | Feature |
 | Status | Partial |
 | Consistency | Minor drift |
-| Availability | On `dev` since `570a7b37` ([PR #45](https://github.com/celldetective/celldetective/pull/45)), not released; `v1.6.5` has the old reader. IMG-12 and IMG-16 are fixed in local `dev` commits `b7f7262b` and `b89860d7`, not pushed. |
-| Verified at | `b89860d7` on `dev` (local), 2026-11-14 |
+| Availability | On `dev` since `570a7b37` ([PR #45](https://github.com/celldetective/celldetective/pull/45)), not released; `v1.6.5` has the old reader. IMG-12 and IMG-16 are fixed in local `dev` commit `6991ff83`, not pushed. |
+| Verified at | `88f6e2dc` on `dev` (local), 2026-11-14 |
 | Code | `celldetective/utils/image_loaders.py`, `celldetective/utils/experiment.py` |
 
 ## Summary
@@ -41,8 +41,8 @@ One page plan per file, built from the tifffile series, maps each image number `
 | Library API | Done | `locate_stack`, `locate_stack_lazy`, `locate_labels`, `load_frames`, `auto_load_number_of_frames` and `count_movie_frames` are importable, with docstrings. `load_frames` applies `dtype` when given and keeps the type on disk by default ([Decision-0009](Decision-0009-Frames-returned-as-on-disk)). |
 | GUI | N/A | No window of its own; channels and the movie prefix are set in [Experiment projects](Feature-Experiment-projects). |
 | Validation | Partial | Checked once by hand on 52 real files from other software (see [Validation on real files](#validation-on-real-files)). Missing: the files are not committed, so the check cannot be rerun. |
-| Tests | Partial | `tests/test_image_loading_limitations.py`, `tests/test_image_loading_regressions.py`, `tests/test_image_formats.py`, `tests/gui/test_stack_visualizer_formats.py`. Headless ones run locally at `b89860d7`; the GUI test and CI not run. Missing: NDTiff and unparseable OME files are only mocked; no test opens napari and a Qt viewer on the same file. |
-| User docs | Done | `reference/file-formats.rst` rewritten from the code in `b7f7262b`: file types, dimensions, the channel rule, Z projection and the warnings. |
+| Tests | Partial | `tests/test_image_loading_limitations.py`, `tests/test_image_loading_regressions.py`, `tests/test_image_formats.py`, `tests/gui/test_stack_visualizer_formats.py`. Headless ones run locally at `88f6e2dc`; the GUI test and CI not run. Missing: NDTiff and unparseable OME files are only mocked; no test opens napari and a Qt viewer on the same file. |
+| User docs | Done | `reference/file-formats.rst` rewritten from the code in `6991ff83`: file types, dimensions, the channel rule, Z projection and the warnings. |
 | Changelog | Done | `[Unreleased]` lists the fixes of PR #45, IMG-12, IMG-16 and `dtype`. |
 
 ## Consistency
@@ -85,7 +85,7 @@ Agreeing is not the same as being right: two files are read as their axis labels
 | IMG-18 | tifffile has a lower bound only, so any newer release is installed. | A release that parses a format differently changes the pixels read, with no error. Tests catch it only for the layouts they write. | Keep tifffile at a version CI passed with. | `requirements.txt` | None |
 
 ## Resolved limitations
-IMG-1 to IMG-9 and IMG-15 were fixed together in [PR #45](https://github.com/celldetective/celldetective/pull/45), IMG-12 and IMG-16 in `b7f7262b` and `b89860d7`; the PR, the commits and the CHANGELOG describe them.
+IMG-1 to IMG-9 and IMG-15 were fixed together in [PR #45](https://github.com/celldetective/celldetective/pull/45), IMG-12 and IMG-16 in `6991ff83`; the PR, the commits and the CHANGELOG describe them.
 
 | ID | Guarded by | Resolved by |
 |---|---|---|

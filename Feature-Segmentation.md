@@ -3,7 +3,7 @@
 | Type | Feature |
 | Status | Partial |
 | Consistency | Minor drift |
-| Availability | Released in `v1.6.5`. The threshold merge was rewritten in local `dev` commits `64071952` and `b89860d7`, not pushed. |
+| Availability | Released in `v1.6.5`. The threshold merge was rewritten in local `dev` commit `d7b53522`, not pushed. |
 | Verified at | `59bc7c5` on `feat/contact-hazard-synthetic`, 2026-11-03 |
 | Code | `celldetective/segmentation.py`, `celldetective/processes/segment_cells.py`, `celldetective/gui/seg_model_loader.py`, `celldetective/gui/thresholds_gui.py`, `celldetective/utils/stardist_utils/__init__.py`, `celldetective/utils/cellpose_utils/__init__.py` |
 
@@ -13,7 +13,7 @@ Produces one label image per frame and population, from a StarDist or Cellpose m
 ## Completeness
 | Dimension | Rating | Evidence |
 |---|---|---|
-| Core behaviour | Partial | Both model types and thresholds have complete paths (`SegmentCellDLProcess`, `SegmentCellThresholdProcess`, `segment_frame`). Several threshold pipelines merge through `merge_instance_segmentation`, without StarDist (checked at `b89860d7`). |
+| Core behaviour | Done | Both model types and thresholds have complete paths (`SegmentCellDLProcess`, `SegmentCellThresholdProcess`, `segment_frame`). Several threshold pipelines merge through `merge_instance_segmentation`, without StarDist (checked at `88f6e2dc`). |
 | Library API | Done | `prepare_segmentation_model` and `segment_frame`, with channel, size and Cellpose overrides. |
 | GUI | Done | `SegmentationModelLoader`, `ThresholdConfigWizard` and model channel selection, with `tests/gui/test_seg_model_loader.py`, `test_thresholds_gui.py` (35) and `test_model_channel_selection.py`. |
 | Validation | Partial | `test_segment_frame.py` checks scale and channel logic, and `test_segmentation.py` runs models on an example image. Missing: no accuracy score on a held-out set was found in the repository. |
@@ -30,12 +30,12 @@ Produces one label image per frame and population, from a StarDist or Cellpose m
 ## Known limitations
 | ID | Limitation | Impact | Workaround | Evidence | Target |
 |---|---|---|---|---|---|
-| SEG-2 | Objects of two threshold pipelines are merged only in pairs of IoU above 0.05, one to one. An overlapping object left unpaired keeps its own label, which overwrites the earlier one where they overlap. | One cell can be cut into two labels. | Tune pipelines to avoid overlap, and correct in napari. | `merge_instance_segmentation` (`iou_matching_threshold`), `_match_instances`; checked on two squares at `b89860d7` | None |
+| SEG-2 | Objects of two threshold pipelines are merged only in pairs of IoU above 0.05, one to one. An overlapping object left unpaired keeps its own label, which overwrites the earlier one where they overlap. | One cell can be cut into two labels. | Tune pipelines to avoid overlap, and correct in napari. | `merge_instance_segmentation` (`iou_matching_threshold`), `_match_instances`; checked on two squares at `88f6e2dc` | None |
 | SEG-3 | A channel mapping saved in the GUI applies to that model in every experiment. | Reusing a model on another experiment can start from the previous mapping. | Check the mapping before submitting. | `prepare_segmentation_model` docstring | None |
 | SEG-4 | No warning is raised when a model is applied to another cell type or modality than it was trained on. | Plausible masks can be systematically wrong, and every later step inherits that. | Check masks in napari, and retrain if needed. | No such check in `segment_frame`; inference about use | None |
 
 ## Resolved limitations
-SEG-1 was fixed in `64071952` and `b89860d7`; the commits and the CHANGELOG describe it. The new pairing gives the masks StarDist gave, on 450 random cases compared once by hand.
+SEG-1 was fixed in `d7b53522`; the commit and the CHANGELOG describe it. The new pairing gives the masks StarDist gave, on 450 random cases compared once by hand.
 
 | ID | Guarded by | Resolved by |
 |---|---|---|

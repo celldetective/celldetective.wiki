@@ -33,7 +33,7 @@ The event, interaction and phenotype annotators share one layer for movie contro
 | ANN-1 | Tables classified earlier keep the old status of class 2 cells until events are detected or annotated again. | An experiment can mix old and new status values for class 2 cells across positions. | Detect or annotate events again. | `dev` `CHANGELOG.md` | None |
 
 ## Resolved limitations
-ANN-2 was withdrawn on 2026-11-14: it misread a CHANGELOG line. The phenotype annotator needs the population table (`trajectories_<population>.csv`), which measurement writes without tracking, and handles tables with `ID` only (`MeasureAnnotator.locate_tracks` through `BaseAnnotator._table_missing`, `update_frame_logic`; `control_panel.py` enables its button on the same file). Checked by reading; since `7597c741` and `b89860d7` (local `dev`), the message for a missing table names it and says what writes it.
+ANN-2 was withdrawn on 2026-11-14: it misread a CHANGELOG line. The phenotype annotator needs the population table (`trajectories_<population>.csv`), which measurement writes without tracking, and handles tables with `ID` only (`MeasureAnnotator.locate_tracks` through `BaseAnnotator._table_missing`, `update_frame_logic`; `control_panel.py` enables its button on the same file). Checked by reading; since `88f6e2dc` (local `dev`), the message for a missing table names it and says what writes it.
 
 | ID | Guarded by | Resolved by |
 |---|---|---|
